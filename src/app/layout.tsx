@@ -30,7 +30,11 @@ const plexMono = IBM_Plex_Mono({
    mengikuti path relatif. Tanpa metadataBase, Next.js jatuh ke localhost dan
    pratinjau share akan kosong di produksi.
    SEBELUM DEPLOY: isi NEXT_PUBLIC_SITE_URL dengan domain asli. */
-const ALAMAT_SITUS = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/* Pakai `||`, BUKAN `??`. Variabel yang ada di .env tapi belum diisi bernilai
+   string kosong, bukan undefined — `??` akan meloloskannya dan new URL("")
+   melempar "Invalid URL" yang menjatuhkan seluruh halaman. */
+const ALAMAT_SITUS =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(ALAMAT_SITUS),
