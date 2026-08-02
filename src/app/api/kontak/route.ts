@@ -87,8 +87,19 @@ export async function POST(request: Request) {
      yang mengira pesannya terkirim padahal hilang jauh lebih merugikan
      daripada pesan galat yang jujur. */
   if (!kunci || !tujuan || !pengirim) {
+    /* Sebut variabel mana yang kurang, jangan cuma daftar semuanya. Log ini
+       biasanya dibaca dari dashboard hosting tanpa akses ke kode, jadi ia
+       harus cukup untuk mendiagnosis sendiri. Nilainya TIDAK pernah ikut
+       dicetak — hanya namanya. */
+    const kurang = [
+      !kunci && "RESEND_API_KEY",
+      !tujuan && "KONTAK_EMAIL_TUJUAN",
+      !pengirim && "KONTAK_EMAIL_PENGIRIM",
+    ].filter(Boolean);
     console.error(
-      "[kontak] Env belum lengkap. Butuh RESEND_API_KEY, KONTAK_EMAIL_TUJUAN, KONTAK_EMAIL_PENGIRIM.",
+      `[kontak] Env belum lengkap. Belum diisi: ${kurang.join(", ")}. ` +
+        "Di Vercel, variabel diatur di Settings > Environment Variables, " +
+        "lalu deployment harus dijalankan ulang agar terbaca.",
     );
     return NextResponse.json(
       {
