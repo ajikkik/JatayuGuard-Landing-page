@@ -34,7 +34,7 @@ const ALAMAT_SITUS = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 
 export const metadata: Metadata = {
   metadataBase: new URL(ALAMAT_SITUS),
-  title: "JatayuGuard — Pemantau Kondisi Penyimpanan Batik",
+  title: "JatayuGuard Pemantau Kondisi Penyimpanan Batik",
   description:
     "Perangkat IoT pemantau suhu, kelembaban, dan cahaya yang dirancang khusus untuk karakteristik kerusakan batik. Batik Risk Index menerjemahkan kondisi ruang penyimpanan jadi status risiko yang langsung terbaca.",
   keywords: [
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     "kelembaban penyimpanan batik",
   ],
   openGraph: {
-    title: "JatayuGuard — Garda Terdepan Pelindung Budaya",
+    title: "JatayuGuard Garda Terdepan Pelindung Budaya",
     description:
       "Pantau suhu, kelembaban, dan cahaya ruang penyimpanan batik Anda. Notifikasi otomatis sebelum kerusakan terjadi.",
     locale: "id_ID",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
      twitter-image.png di folder ini. Yang tidak otomatis hanya tipe kartu. */
   twitter: {
     card: "summary_large_image",
-    title: "JatayuGuard — Garda Terdepan Pelindung Budaya",
+    title: "JatayuGuard Garda Terdepan Pelindung Budaya",
     description:
       "Pantau suhu, kelembaban, dan cahaya ruang penyimpanan batik Anda. Notifikasi otomatis sebelum kerusakan terjadi.",
   },
