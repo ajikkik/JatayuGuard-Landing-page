@@ -267,7 +267,7 @@ section wajib punya tekstur berbeda agar tidak terbaca "dark theme monoton".
 - [ ] Zoom tidak pernah dinonaktifkan (`maximumScale`/`userScalable` dibiarkan default)
 - [ ] Focus ring Prada 2px selalu terlihat — jangan pernah dihapus
 - [ ] Ikon vektor (Phosphor), **tidak pernah emoji**
-- [ ] Nomor WhatsApp di `src/lib/site.ts` masih **placeholder** — isi sebelum deploy
+- [x] Nomor WhatsApp di `src/lib/site.ts` sudah diisi (+62 851-2452-2987)
 - [ ] Env formulir kontak belum diisi — lihat `.env.example`
 
 ## 6b. Formulir kontak

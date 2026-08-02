@@ -1,12 +1,12 @@
 /**
  * Konfigurasi global situs JatayuGuard.
  *
- * PENTING — sebelum deploy:
- * Isi WHATSAPP_NUMBER dengan nomor asli. Nomor di bawah adalah PLACEHOLDER
- * dan sengaja tidak diisi dengan nomor sungguhan (brief §6.1).
- * Format: kode negara tanpa "+" dan tanpa spasi. Contoh: 6281234567890
+ * Format WHATSAPP_NUMBER: kode negara tanpa "+", tanpa spasi, tanpa tanda
+ * hubung. wa.me menolak format lain secara diam-diam (link terbuka tapi
+ * kontaknya tidak ditemukan), jadi jangan disalin mentah dari kartu nama.
+ * +62 851-2452-2987 → 6285124522987
  */
-export const WHATSAPP_NUMBER = "6280000000000";
+export const WHATSAPP_NUMBER = "6285124522987";
 
 export const HARGA_B2C = 380_000;
 export const HARGA_B2B = 3_500_000;

@@ -177,7 +177,7 @@ Agar tidak ikut dibongkar saat revisi:
 
 ## 6. Sisa pekerjaan sebelum deploy
 
-- [ ] Isi nomor WhatsApp di `src/lib/site.ts` (masih placeholder)
+- [x] Isi nomor WhatsApp di `src/lib/site.ts` (+62 851-2452-2987)
 - [ ] Isi env formulir kontak — lihat `.env.example`
 - [ ] Verifikasi lisensi gambar batik untuk penggunaan komersial
 - [ ] Uji di perangkat fisik: 360px, mode hemat daya, reduced-motion
