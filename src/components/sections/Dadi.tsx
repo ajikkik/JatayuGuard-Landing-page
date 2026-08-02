@@ -7,11 +7,11 @@ import { Ungkap } from "@/components/Ungkap";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /**
- * DADI â€” CTA penutup. Kain selesai, Prada boleh jadi warna utama tombol.
+ * DADI — CTA penutup. Kain selesai, Prada boleh jadi warna utama tombol.
  *
- * Dua CTA berdampingan (brief Â§6):
- *  - "Beli Sekarang"  â†’ WhatsApp pre-filled, segmen B2C
- *  - "Request Demo"   â†’ WhatsApp pre-filled formal + formulir untuk institusi
+ * Dua CTA berdampingan (brief §6):
+ *  - "Beli Sekarang"  → WhatsApp pre-filled, segmen B2C
+ *  - "Request Demo"   → WhatsApp pre-filled formal + formulir untuk institusi
  *
  * Fase 1 memasang struktur & layout formulir. Submit handler + API route
  * dikerjakan di Fase 7.
