@@ -1,0 +1,188 @@
+/**
+ * Seluruh copy landing page — diambil langsung dari proposal.md.
+ * Angka statistik JANGAN diubah tanpa cek ulang ke proposal (roadmap Fase 8).
+ */
+
+export const HERO = {
+  eyebrow: "Nglorod",
+  tagline: "Teknologi Presisi, Garda Terdepan Pelindung Budaya",
+  judul: "Batik rusak diam-diam,",
+  judulAksen: "jauh sebelum terlihat.",
+  deskripsi:
+    "Serat alami batik bersifat higroskopis. Penyimpangan suhu dan kelembaban yang berkepanjangan mempercepat kerusakan serat serta memudarkan warna — dan baru disadari setelah nilai aset budaya itu hilang.",
+  /* Trust marker muncul di hero, bukan ditunda sampai section 4 (brief §2). */
+  trust: [
+    "Produk lokal Yogyakarta",
+    "4,49/5 skor kepentingan & inovasi",
+    "89,5% responden beri skor 4–5",
+  ],
+} as const;
+
+export const MASALAH = {
+  eyebrow: "Nyanting",
+  judul: "Skala industrinya besar.",
+  judulAksen: "Perlindungannya nyaris tidak ada.",
+  deskripsi:
+    "Batik diakui UNESCO sejak 2009 dan menopang ribuan unit usaha di seluruh Indonesia. Tapi sebagian besar pengrajin, kolektor, museum, dan penyelenggara pameran belum punya alat pemantau yang akurat sekaligus terjangkau.",
+  statistik: [
+    {
+      angka: "5.946",
+      satuan: "unit usaha",
+      keterangan: "Industri batik nasional tersebar di 11 provinsi (BPS)",
+    },
+    {
+      angka: "US$30,62",
+      satuan: "juta",
+      keterangan: "Nilai ekspor batik nasional 2025, tumbuh 13,03% dari 2024",
+    },
+    {
+      angka: "Rp1–5",
+      satuan: "juta / lembar",
+      keterangan: "Nilai satu lembar batik tulis premium, lebih tinggi untuk koleksi museum",
+    },
+  ],
+  ambang: {
+    judul: "Ambang acuan pengujian tekstil",
+    keterangan:
+      "Kondisi atmosfer standar yang umum dijadikan acuan pengujian tekstil. Penyimpangan berkepanjangan dari titik ini mempercepat kerusakan serat.",
+    nilai: [
+      { label: "Kelembaban relatif", nilai: "65", satuan: "% RH" },
+      { label: "Suhu", nilai: "20", satuan: "°C" },
+    ],
+  },
+} as const;
+
+export const SOLUSI = {
+  eyebrow: "Nyelup",
+  judul: "Bukan angka mentah.",
+  judulAksen: "Status risiko yang langsung terbaca.",
+  deskripsi:
+    "JatayuGuard mengintegrasikan suhu, kelembaban, dan intensitas cahaya ke dalam satu indikator: Batik Risk Index. Berbeda dari data logger generik yang menuntut Anda menafsirkan angka sendiri.",
+  demo: {
+    judul: "Coba sendiri",
+    keterangan:
+      "Geser suhu dan kelembaban untuk melihat bagaimana Batik Risk Index membaca kondisi ruang penyimpanan Anda.",
+  },
+  fitur: [
+    {
+      nama: "Sistem Peringatan Dini",
+      deskripsi:
+        "Begitu risiko terdeteksi meningkat, sistem otomatis mengirim notifikasi ke Telegram Anda — sehingga tindakan pencegahan bisa diambil sebelum kerusakan terjadi.",
+    },
+    {
+      nama: "Add-on Fan & Dehumidifier",
+      deskripsi:
+        "Untuk ruang dengan risiko kelembaban tinggi, fan dan dehumidifier dapat diintegrasikan langsung dengan sistem. Bukan hanya memantau, tapi membantu mengendalikan.",
+    },
+    {
+      nama: "Layanan Purna Jual",
+      deskripsi:
+        "Maintenance gratis 3 bulan pertama dan garansi penggantian komponen 1 tahun — keandalan jangka panjang untuk institusi, bukan sekadar transaksi sekali beli.",
+    },
+  ],
+  perangkat: {
+    judul: "Di dalam gunungan",
+    keterangan:
+      "Casing 3D print berbentuk gunungan — elemen ikonik wayang yang melambangkan gerbang pembuka sekaligus penjaga. Bukan casing plastik pabrikan tanpa nilai lokal.",
+    komponen: [
+      { nama: "ESP8266 Wemos D1 Mini", peran: "Mikrokontroler & pengolah Batik Risk Index" },
+      { nama: "DHT22", peran: "Sensor suhu & kelembaban" },
+      { nama: "LDR", peran: "Sensor intensitas cahaya" },
+    ],
+  },
+} as const;
+
+export const VALIDASI = {
+  eyebrow: "Ngeringkan",
+  judul: "Divalidasi 59 responden,",
+  judulAksen: "bukan asumsi tim.",
+  deskripsi:
+    "Survei daring kepada pemilik dan pewaris kain batik, pecinta budaya, hingga calon pengguna institusional.",
+  metrik: [
+    {
+      angka: "4,49",
+      dari: "/5",
+      label: "Skor kepentingan & inovasi",
+      keterangan: "51 dari 57 responden (89,5%) memberi skor 4 atau 5",
+    },
+    {
+      angka: "69,5",
+      dari: "%",
+      label: "Menilai harga wajar",
+      keterangan: "41 dari 59 responden menilai Rp380.000/unit terjangkau atau masuk akal",
+    },
+    {
+      angka: "96,6",
+      dari: "%",
+      label: "Menunjuk museum sebagai prioritas",
+      keterangan:
+        "57 dari 59 responden menyebut museum & lembaga pelestarian paling wajib menggunakan JatayuGuard",
+    },
+  ],
+  /* TAM/SAM/SOM DIHAPUS dari halaman ini. Itu materi pitch deck investor:
+     kurator museum tidak peduli ukuran pasar Anda, dan menampilkannya memberi
+     sinyal "proyek yang sedang mencari pendanaan", bukan "produk yang bisa
+     saya beli". Angkanya masih ada di proposal.md kalau dibutuhkan untuk
+     halaman investor terpisah. */
+
+  /* Museum diutamakan: Museum Batik Yogyakarta adalah persis segmen pembeli
+     yang dituju halaman ini, jadi bobot institusinya lebih besar daripada SMK.
+
+     CATATAN ISI: kalimat Sujono adalah saran pengembangan, bukan pujian.
+     Karena itu bingkainya "ditinjau", bukan "direkomendasikan" — mengaku
+     terus terang bahwa ini masukan justru lebih kuat daripada memaksanya
+     terbaca sebagai testimoni, yang malah menyiratkan "datanya belum akurat". */
+  narasumberUnggulan: {
+    judul: "Ditinjau langsung oleh pengelola museum",
+    nama: "Sujono",
+    jabatan: "Wakil Pengelola Museum Batik Yogyakarta",
+    catatan:
+      "Alatnya masih dapat dikembangkan lagi dengan mengganti sensor cahaya menjadi sensor ultraviolet agar datanya lebih akurat.",
+  },
+  masukan: {
+    judul: "Catatan penguji lain",
+    nama: "Dwi Mochtar Wahyu",
+    jabatan: "Kepala Program Jurusan SIJA, SMK Negeri 2 Yogyakarta",
+    catatan:
+      "Kunci dari produk ini adalah dapat dipantau secara real-time. Karena jika tidak ada, akan kalah saing dengan produk yang lain.",
+  },
+} as const;
+
+export const PENUTUP = {
+  eyebrow: "Dadi",
+  judul: "Setiap lembar yang terselamatkan",
+  judulAksen: "adalah warisan yang tetap terjaga.",
+  deskripsi:
+    "Mulai pantau ruang penyimpanan batik Anda hari ini — sebelum kerusakan menjadi hal yang hanya bisa disesali.",
+  harga: [
+    {
+      nama: "Satuan",
+      untuk: "Kolektor & pewaris batik",
+      angka: "Rp380.000",
+      satuan: "per unit",
+      rincian: [
+        "1 unit JatayuGuard siap pakai",
+        "Dashboard monitoring real-time",
+        "Notifikasi Telegram otomatis",
+        "Maintenance gratis 3 bulan pertama",
+      ],
+    },
+    {
+      nama: "Paket Institusi",
+      untuk: "Museum, showroom & penyelenggara pameran",
+      angka: "Rp3.500.000",
+      satuan: "per 10 unit",
+      rincian: [
+        "10 unit JatayuGuard",
+        "Pendampingan instalasi",
+        "Garansi penggantian komponen 1 tahun",
+        "Opsi add-on Fan & Dehumidifier",
+      ],
+    },
+  ],
+  formulir: {
+    judul: "Butuh penawaran formal?",
+    keterangan:
+      "Untuk kebutuhan procurement institusional, kirim detail lewat formulir ini. Kami balas ke email Anda dalam 1×24 jam.",
+  },
+} as const;

@@ -1,26 +1,503 @@
 @import "tailwindcss";
+/* Gaya pendamping Lenis. Hanya berlaku saat Lenis aktif (class .lenis dipasang
+   Lenis sendiri), jadi tidak berpengaruh apa pun pada mode reduced-motion. */
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================================================================
+   JatayuGuard — Design Tokens
+   Peran warna TERKUNCI. Jangan pakai token di luar peran yang didefinisikan.
+   Aturan global: 90% viewport didominasi Malam + Mori.
+   Warna lain hanya muncul sebagai reward visual (hover, drag, scroll), bukan
+   default state.
+   ========================================================================= */
+
+@theme {
+  /* --- Base (dominan) --- */
+  --color-malam: #1c1410; /* base gelap  — Nglorod */
+  --color-mori: #f2e8d8; /* base terang — Ngeringkan */
+
+  /* --- Base turunan: satu latar per section ---
+     Lima section sebelumnya hanya punya TIGA latar, dan dua pasang yang
+     bersebelahan justru kembar (Nglorod=Nyanting, Ngeringkan=Dadi). Itu
+     sumber kesan monoton, bukan paletnya.
+
+     Keduanya turunan Soga, bukan hue baru: urutannya mengikuti proses kain —
+     malam pekat → kain kena soga → celup indigo → kain bersih → kain jadi.
+     Kontras SUDAH diverifikasi ulang untuk semua teks yang dipakai di sana. */
+  --color-malam-soga: #2e1a14; /* Nyanting · mori 13.59 · mori-redup 8.17 · prada 6.77 */
+  --color-mori-soga: #eadaca; /* Dadi · malam 13.29 · malam-redup 5.65 · soga 5.62 */
+
+  /* --- Aksen (peran terbatas) --- */
+  --color-soga: #8b3a2b; /* "retak/bahaya" — fill & stroke SAJA */
+  --color-indigo: #2f4858; /* sekunder — dominan Nyelup */
+  --color-prada: #c9a050; /* emas — CTA & angka penting SAJA */
+  --color-lumut: #3d6b4f; /* status AMAN — fill & stroke SAJA */
+
+  /* --- Varian teks (WCAG AA di atas Malam) ---
+     Soga (2.37:1) & Lumut (2.95:1) GAGAL sebagai teks di atas Malam.
+     Varian -terang ini WAJIB dipakai saat warna status jadi teks di section
+     gelap. Hex asli tetap dipakai untuk fill motif, stroke, dan background. */
+  --color-soga-terang: #c96a52; /* 4.90:1 di atas Malam */
+  --color-lumut-terang: #6fa97f; /* 6.62:1 di atas Malam */
+  /* CATATAN: keduanya HANYA aman di atas Malam, bukan di atas Indigo
+     (2.59:1 & 3.50:1 — gagal AA). Panel demo Batik Risk Index karena itu
+     memakai bg-malam/85, bukan bg-malam/25, supaya permukaannya mendekati
+     Malam murni. Jangan pakai warna ini sebagai teks langsung di atas Indigo. */
+
+  /* --- Teks sekunder (kontras terverifikasi) ---
+     mori-redup harus lolos di atas Malam DAN Indigo. Nilai lama #A89C8B hanya
+     3.56:1 di atas Indigo — gagal AA, padahal seluruh body text section Nyelup
+     berada di sana. */
+  --color-mori-redup: #c1b5a3; /* 8.99:1 di Malam · 4.75:1 di Indigo */
+  --color-malam-redup: #5c5147; /* 6.36:1 di atas Mori */
+
+  /* --- Garis --- */
+  --color-garis-gelap: #3a2e26; /* divider di atas Malam */
+  --color-garis-terang: #d9cdb8; /* divider di atas Mori  */
+
+  /* --- Tipografi --- */
+  --font-display: var(--font-fraunces); /* headline SAJA */
+  --font-sans: var(--font-plex-sans); /* body */
+  --font-mono: var(--font-plex-mono); /* angka, data, label utilitas */
+
+  /* --- Radius ---
+     Satu token untuk semua permukaan kartu, dipakai lewat `rounded-kartu`.
+     Ditaruh di sini supaya sudutnya tidak pernah lagi tersebar sebagai angka
+     lepas di puluhan komponen. */
+  --radius-kartu: 10px;
+
+  /* --- Motion: easing lambat, meniru rembesan malam & proses celup.
+         Bukan easing snappy khas tech-startup. --- */
+  --ease-canting: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* =========================================================================
+   Base
+   ========================================================================= */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  /* Lenis mengambil alih di Fase 3; native smooth dimatikan agar tidak konflik */
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-malam);
+  color: var(--color-mori);
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px — cegah auto-zoom iOS */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fraunces variable: optical size dinaikkan → kesan "terukir canting" */
+.font-display {
+  font-variation-settings:
+    "SOFT" 0,
+    "WONK" 1,
+    "opsz" 120;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+/* =========================================================================
+   Fokus — non-negotiable, jangan pernah dihapus
+   ========================================================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-prada);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background-color: var(--color-prada);
+  color: var(--color-malam);
+}
+
+/* =========================================================================
+   Reduced motion — non-negotiable (brief §8)
+   Guard global. Lenis & anime.js juga dimatikan di sisi JS pada Fase 3.
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================================
+   Glassmorphism
+
+   Tingkat transparansi TIDAK boleh dinaikkan tanpa menghitung ulang kontras.
+   Angka di bawah hasil audit, bukan selera:
+
+     navbar        malam/80  — kasus terburuk melayang di atas gunungan EMAS
+                              (#FE9620). Di malam/60 teks sekunder cuma 3.84:1.
+     kartu gelap   malam/45  — di atas Indigo, teks sekunder masih 6.4:1
+     panel demo    malam/85  — WAJIB sepekat ini: teks status memakai
+                              soga-terang, yang di malam/80 baru 4.48:1
+     kartu terang  putih/55  — di atas Mori
+
+   Blur diberi saturate() supaya warna di baliknya tidak ikut pudar — tanpa itu
+   kaca terlihat berkabut abu-abu, bukan seperti kaca.
+   ========================================================================= */
+
+/* Urutan penting: prefix DULU, properti standar TERAKHIR. Kalau dibalik,
+   Lightning CSS membuang deklarasi standarnya dan hanya menyisakan versi
+   -webkit- — Firefox tidak mengenal itu dan kehilangan seluruh efek kaca. */
+.kaca-navbar,
+.kaca-gelap,
+.kaca-pekat,
+.kaca-terang {
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Tepi atas yang menangkap cahaya — inilah yang membuat permukaan terbaca
+   sebagai kaca, bukan sekadar kotak semi-transparan. */
+.kaca-navbar,
+.kaca-gelap,
+.kaca-pekat {
+  border: 1px solid color-mix(in srgb, var(--color-mori) 12%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--color-mori) 9%, transparent),
+    0 10px 34px -14px rgb(0 0 0 / 0.55);
+}
+
+.kaca-navbar {
+  background-color: color-mix(in srgb, var(--color-malam) 80%, transparent);
+  border-width: 0 0 1px 0;
+  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--color-mori) 7%, transparent);
+}
+
+.kaca-gelap {
+  background-color: color-mix(in srgb, var(--color-malam) 45%, transparent);
+}
+
+/* Permukaan paling menonjol di halaman: demo Batik Risk Index. Paling pekat
+   sekaligus paling terangkat — kepadatannya justru menegaskan hierarki. */
+.kaca-pekat {
+  background-color: color-mix(in srgb, var(--color-malam) 85%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--color-mori) 12%, transparent),
+    0 18px 50px -18px rgb(0 0 0 / 0.7);
+}
+
+.kaca-terang {
+  background-color: color-mix(in srgb, white 55%, transparent);
+  border: 1px solid color-mix(in srgb, white 70%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.6),
+    0 10px 30px -16px color-mix(in srgb, var(--color-malam) 45%, transparent);
+}
+
+/* Tanpa dukungan backdrop-filter (Firefox lama, beberapa browser in-app),
+   permukaan dibuat lebih pekat supaya teks tetap terbaca. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .kaca-navbar {
+    background-color: color-mix(in srgb, var(--color-malam) 96%, transparent);
+  }
+  .kaca-gelap {
+    background-color: color-mix(in srgb, var(--color-malam) 78%, transparent);
+  }
+  .kaca-pekat {
+    background-color: color-mix(in srgb, var(--color-malam) 96%, transparent);
+  }
+  .kaca-terang {
+    background-color: color-mix(in srgb, white 88%, transparent);
+  }
+}
+
+/* =========================================================================
+   Ritual gunungan (hero)
+   --mundur 0→1 ditulis oleh listener scroll di RitualGunungan.
+   Dipasang di WADAH, bukan di tiap kayon, supaya tidak bertabrakan dengan
+   transform yang digarap timeline anime.js.
+   ========================================================================= */
+
+.ritual-wadah {
+  --mundur: 0;
+  opacity: calc(1 - var(--mundur) * 0.9);
+  transform: scale(calc(1 - var(--mundur) * 0.14));
+  transform-origin: 50% 40%;
+  /* DEFAULT DI BELAKANG KONTEN. Kayon hanya boleh naik ke atas konten selama
+     tirai menutup; setelah ritual selesai ia wajib turun lagi ke sini, kalau
+     tidak headline & tombol tertutup permanen. JS menaikkan ke 20 saat State 1
+     dan menurunkannya lagi saat timeline selesai. */
+  z-index: 0;
+}
+
+.ritual-kayon {
+  /* Poros agak di bawah tengah: rotasi tetap terasa berayun seperti dipegang
+     tangan dalang, tapi penskalaan besar saat menutup layar tetap terkendali.
+     Poros tepat di alas membuat ujung kayon terlempar jauh saat di-scale 2×. */
+  transform-origin: 50% 62%;
+  will-change: transform, opacity;
+
+  /* Opasitas settle diatur per breakpoint, bukan lewat style inline, supaya
+     nilainya benar juga tanpa JS.
+
+     Nilainya sengaja SANGAT rendah. Kayon di sini berperan sebagai tekstur
+     latar, bukan ilustrasi: pada 0,7 ia lebih kuat daripada headline dan mata
+     jatuh ke ornamen lebih dulu — dua salinan cermin beropasitas penuh
+     terbaca sebagai wallpaper, bukan marka yang dirancang. */
+  opacity: 0.1;
+}
+
+@media (min-width: 768px) {
+  .ritual-kayon {
+    opacity: 0.14;
+  }
+}
+
+/* --- Tirai penutup ---
+   Latar Malam pekat yang menutupi hero saat halaman dimuat. Kayon muncul
+   di atasnya, lalu keduanya membuka bersamaan.
+
+   Default (tanpa class .tirai) = TERBUKA. Jadi tanpa JS, reduced motion, atau
+   setelah jaring pengaman 5 detik di layout, hero langsung tampil normal. */
+.ritual-tirai {
+  opacity: 0;
+  background-color: var(--color-malam);
+}
+
+.tirai .ritual-tirai {
+  opacity: 1;
+}
+
+/* Kayon ikut tak terlihat sebelum timeline mulai. Karena latar tirai sudah
+   pekat, layar tetap terbaca sebagai Malam polos — tidak ada kedipan, dan
+   tidak perlu menyamakan angka transform antara CSS dan JS. */
+.tirai .ritual-kayon {
+  opacity: 0;
+}
+
+/* =========================================================================
+   State awal pengungkap scroll
+
+   HANYA aktif kalau <html> punya class .gerak, yang dipasang skrip inline di
+   layout saat JS hidup DAN reduced-motion tidak diminta. Tanpa class itu
+   konten tetap terlihat — jadi JS mati atau reduced-motion tidak pernah
+   membuat konten hilang.
+   ========================================================================= */
+
+.gerak [data-ungkap],
+.gerak [data-ungkap-anak] > * {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+/* =========================================================================
+   Slider demo Batik Risk Index
+   Input setinggi 44px penuh sebagai area sentuh; track-nya tipis secara visual.
+   Fokus ditandai di thumb, bukan kotak 44px di sekelilingnya.
+   ========================================================================= */
+
+.slider-batik {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px; /* touch target minimum */
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y; /* scroll vertikal tetap lolos ke halaman */
+}
+
+.slider-batik:focus {
+  outline: none; /* indikator dipindah ke thumb, lihat di bawah */
+}
+
+/* --- Track --- */
+.slider-batik::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-mori) 0 var(--pct),
+    color-mix(in srgb, var(--color-mori) 22%, transparent) var(--pct) 100%
+  );
+}
+
+.slider-batik::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-mori) 22%, transparent);
+}
+
+.slider-batik::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-mori);
+}
+
+/* --- Thumb --- */
+.slider-batik::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -11.5px; /* pusatkan pada track 3px */
+  border: none;
+  border-radius: 999px;
+  background: var(--color-mori);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);
+  transition:
+    transform 200ms var(--ease-canting),
+    box-shadow 200ms var(--ease-canting);
+}
+
+.slider-batik::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-mori);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);
+  transition:
+    transform 200ms var(--ease-canting),
+    box-shadow 200ms var(--ease-canting);
+}
+
+/* Umpan balik tekan — hanya transform & box-shadow, tidak menggeser layout */
+.slider-batik:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+.slider-batik:active::-moz-range-thumb {
+  transform: scale(1.14);
+}
+
+.slider-batik:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 1px 5px rgb(0 0 0 / 0.35),
+    0 0 0 3px var(--color-prada);
+}
+.slider-batik:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 1px 5px rgb(0 0 0 / 0.35),
+    0 0 0 3px var(--color-prada);
+}
+
+/* =========================================================================
+   Tekstur per section
+   Catatan self-critique konsep §10: Nglorod & Nyanting sama-sama gelap.
+   Tiap section dapat tekstur berbeda supaya tidak terbaca "dark theme monoton".
+   ========================================================================= */
+
+/* --- Lapisan batik ---
+   Motif parang asli dipakai sebagai tekstur latar. Bukan gambar mentah:
+   filenya sudah berupa masker alfa satu warna dengan tepi dilembutkan dan
+   puncak alfa 0,157 (gelap) / 0,125 (terang) — lihat scratchpad/buat-tekstur.py.
+
+   KENAPA TIDAK DIUBIN: gambar sumber punya periode horizontal bersih (365px)
+   tapi tidak punya periode vertikal, karena parang itu motif diagonal
+   ber-offset. Ubin persegi apa pun akan menyisakan sambungan mendatar, dan
+   pencerminan menutup sambungan itu dengan harga mahal: diagonalnya berubah
+   jadi kisi belah ketupat. Jadi satu bidang utuh per section, `cover`.
+
+   JANGAN naikkan alfanya. Pada 25% teks tubuh Mori-redup jatuh ke 3,99:1 dan
+   pada 30% ke 3,36:1 — keduanya di bawah ambang WCAG AA 4,5:1. */
+/* Nglorod — cahaya dalang: glow Prada lembut dari celah gapura */
+.tekstur-nglorod {
+  background-image: radial-gradient(
+    ellipse 70% 55% at 50% 38%,
+    color-mix(in srgb, var(--color-prada) 13%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+/* Nyanting — garis canting: grid hairline presisi, rapat & terukur.
+   Membuka dengan ramp dari Malam (warna Nglorod). */
+.tekstur-nyanting {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-mori) 5%, transparent) 0 1px,
+      transparent 1px 88px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-mori) 3%, transparent) 0 1px,
+      transparent 1px 88px
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-malam) 0,
+      var(--color-malam-soga) var(--ramp)
+    );
+}
+
+/* Nyelup — celupan indigo meresap dari bawah.
+   Titik awal gradasi memakai warna Nyanting, BUKAN Malam: kalau tidak,
+   perpindahan section terasa mundur ke gelap sebelum masuk celupan. */
+.tekstur-nyelup {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-malam-soga) 0%,
+    var(--color-indigo) 45%,
+    var(--color-indigo) 100%
+  );
+}
+
+/* --- Peralihan antar section ---
+   Batas section tidak boleh terasa seperti dua gambar yang ditempel. Tiap
+   section penerima membuka dengan ramp dari warna section sebelumnya.
+
+   PANJANG RAMP = PADDING ATAS SECTION (80 / 112 / 144px, mengikuti
+   py-20 / sm:py-28 / lg:py-36). Ini bukan angka bebas: dengan begitu gradasi
+   selesai TEPAT sebelum baris teks pertama, jadi tidak ada teks yang pernah
+   duduk di atas warna antara — dan seluruh audit kontras tetap berlaku apa
+   adanya. Kalau padding section diubah, --ramp harus ikut diubah.
+
+   Batas Nyanting → Nyelup tidak butuh ramp: gradasi Nyelup memang sudah
+   dimulai dari --color-malam-soga. */
+:where(.tekstur-nyanting, .tekstur-ngeringkan, .tekstur-dadi) {
+  --ramp: 80px;
+}
+@media (min-width: 640px) {
+  :where(.tekstur-nyanting, .tekstur-ngeringkan, .tekstur-dadi) {
+    --ramp: 112px;
+  }
+}
+@media (min-width: 1024px) {
+  :where(.tekstur-nyanting, .tekstur-ngeringkan, .tekstur-dadi) {
+    --ramp: 144px;
+  }
+}
+
+/* Ngeringkan — kain diangkat dari celupan: indigo meluruh jadi Mori.
+   Ini lompatan warna terbesar di halaman, jadi ramp-nya paling terasa. */
+.tekstur-ngeringkan {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--color-malam) 3%, transparent) 0 1px,
+      transparent 1px 14px
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-indigo) 0,
+      var(--color-mori) var(--ramp)
+    );
+}
+
+/* Dadi — kain jadi: Mori menghangat ke Mori-soga */
+.tekstur-dadi {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--color-malam) 3%, transparent) 0 1px,
+      transparent 1px 14px
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-mori) 0,
+      var(--color-mori-soga) var(--ramp)
+    );
 }

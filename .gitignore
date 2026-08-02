@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...KECUALI contohnya. Tanpa pengecualian ini .env.example ikut terabaikan,
+# dan orang yang mengkloning repo tidak punya cara tahu variabel apa saja
+# yang harus diisi. File ini hanya berisi nama variabel, tanpa nilai.
+!.env.example
 
 # vercel
 .vercel
