@@ -31,7 +31,9 @@ export function Navbar() {
             Kalau file logo belum ada, wordmark tetap tampil sendiri. */}
         <Link
           href="/"
-          className="flex items-center gap-2.5"
+          /* min-w-0 membuat logo yang boleh menyusut kalau ruang tetap kurang,
+             bukan tombol CTA di kanan. */
+          className="flex min-w-0 items-center gap-2.5"
           aria-label="JatayuGuard — kembali ke atas"
         >
           {aset.logo && (
@@ -68,9 +70,18 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <CtaPrimer href={CTA.institusi.href} target="_blank" rel="noopener noreferrer">
-            {CTA.institusi.label}
+        <div className="flex shrink-0 items-center gap-2">
+          <CtaPrimer
+            href={CTA.institusi.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            /* Nama aksesibilitas dikunci ke label panjang supaya pembaca layar
+               tetap mendengar "Request Demo" meski yang tampak "Demo". */
+            aria-label={CTA.institusi.label}
+            className="whitespace-nowrap"
+          >
+            <span className="sm:hidden">{CTA.institusi.labelPendek}</span>
+            <span className="hidden sm:inline">{CTA.institusi.label}</span>
           </CtaPrimer>
 
           {/* Menu mobil. Sengaja <details>, bukan state React: tanpa JS pun

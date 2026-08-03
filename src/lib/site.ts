@@ -48,6 +48,12 @@ export const CTA = {
   },
   institusi: {
     label: "Request Demo",
+    /* Khusus navbar ponsel. Di 360px, logo + "Request Demo" + tombol menu
+       menuntut 364px sementara yang tersedia 320px; flexbox lalu meremas
+       tombol dan padding kirinya tergerus sehingga teks tampak melenceng.
+       Label pendek memulihkan ~62px, cukup untuk semua ukuran ponsel.
+       Nama aksesibilitasnya tetap "Request Demo" lewat aria-label. */
+    labelPendek: "Demo",
     href: waLink(
       "Halo, saya ingin diskusi kerja sama institusional / request demo JatayuGuard untuk museum atau penyelenggara pameran.",
     ),

@@ -171,10 +171,19 @@ body {
     0 10px 34px -14px rgb(0 0 0 / 0.55);
 }
 
+/* Navbar TIDAK ikut memakai tepi mori seperti permukaan kaca lain.
+   Tiga permukaan di atas melayang di tengah section, jadi tepi terangnya
+   terbaca sebagai pantulan cahaya. Navbar menempel di puncak layar: garis
+   mori di bawahnya berdiri sendiri tanpa konteks, dan karena mori adalah
+   warna dasar section Ngeringkan, ia terbaca sebagai potongan section lain
+   yang nyasar — paling kentara di ponsel, di mana garis 1px lebih tajam.
+   Dipakai garis-gelap, token divider untuk permukaan gelap. Box-shadow
+   dibuang: bersama border ia menghasilkan dua garis berdempetan. */
 .kaca-navbar {
   background-color: color-mix(in srgb, var(--color-malam) 80%, transparent);
   border-width: 0 0 1px 0;
-  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--color-mori) 7%, transparent);
+  border-bottom-color: var(--color-garis-gelap);
+  box-shadow: none;
 }
 
 .kaca-gelap {
