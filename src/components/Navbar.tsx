@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { CTA, NAV } from "@/lib/site";
 import { bacaAset } from "@/lib/aset";
 import { CtaPrimer } from "@/components/ui/Cta";
@@ -16,8 +17,9 @@ export function Navbar() {
 
   return (
     /* kaca-navbar dikunci di malam/80: navbar melayang di atas gunungan emas
-       saat hero, dan di bawah itu teks sekunder gagal kontras AA. */
-    <header className="kaca-navbar sticky top-0 z-40">
+       saat hero, dan di bawah itu teks sekunder gagal kontras AA.
+       `relative` menjadi jangkar panel menu mobil di bawahnya. */
+    <header className="kaca-navbar sticky top-0 z-40 relative">
       <nav
         aria-label="Navigasi utama"
         className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
@@ -39,6 +41,12 @@ export function Navbar() {
               width={900}
               height={512}
               priority
+              /* width/height di atas menjaga rasio asli file (900:512), TAPI
+                 tanpa `sizes` browser mengira gambar selebar viewport dan
+                 mengunduh varian 1920px — ~100 KB untuk logo yang tampil
+                 selebar 63px, dan `priority` membuatnya ikut menahan render
+                 pertama. `sizes` mengarahkan srcset ke varian kecil. */
+              sizes="63px"
               className="h-8 w-auto sm:h-9"
             />
           )}
@@ -60,10 +68,55 @@ export function Navbar() {
           ))}
         </ul>
 
-        <CtaPrimer href={CTA.institusi.href} target="_blank" rel="noopener noreferrer">
-          {CTA.institusi.label}
-        </CtaPrimer>
+        <div className="flex items-center gap-2">
+          <CtaPrimer href={CTA.institusi.href} target="_blank" rel="noopener noreferrer">
+            {CTA.institusi.label}
+          </CtaPrimer>
+
+          {/* Menu mobil. Sengaja <details>, bukan state React: tanpa JS pun
+              tautannya tetap bisa dibuka — sejalan dengan janji "konten tetap
+              terbaca tanpa JavaScript". Skrip di bawah hanya menambah
+              kenyamanan (menutup sendiri setelah tautan diklik), bukan syarat
+              menu ini berfungsi. */}
+          <details id="menu-mobil" className="group md:hidden">
+            <summary
+              aria-label="Menu navigasi"
+              /* list-none + ::-webkit-details-marker membuang segitiga bawaan
+                 di semua mesin render. min-h/min-w 11 = 44px, target sentuh. */
+              className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-kartu text-mori-redup transition-colors duration-200 hover:text-mori [&::-webkit-details-marker]:hidden"
+            >
+              <ListIcon size={24} aria-hidden="true" className="group-open:hidden" />
+              <XIcon size={24} aria-hidden="true" className="hidden group-open:block" />
+            </summary>
+
+            {/* Panel dijangkarkan ke <header>, bukan ke <details>, supaya ia
+                melebar penuh dan tidak menggantung sempit di pojok kanan. */}
+            <div className="kaca-navbar absolute inset-x-0 top-full border-t border-garis-gelap">
+              <ul className="mx-auto flex max-w-6xl flex-col px-5 py-2 sm:px-8">
+                {NAV.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className="flex min-h-11 items-center text-sm text-mori-redup transition-colors duration-200 hover:text-mori"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        </div>
       </nav>
+
+      {/* Tanpa ini menu tetap terbuka setelah tautan diklik dan menutupi
+          section tujuan. Delegasi di document, jadi tidak bergantung pada
+          hidrasi React sama sekali. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `try{document.addEventListener("click",function(e){var m=document.getElementById("menu-mobil");if(m&&m.open&&e.target.closest("#menu-mobil a")){m.open=false}})}catch(e){}`,
+        }}
+      />
     </header>
   );
 }

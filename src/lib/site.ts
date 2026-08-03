@@ -8,6 +8,23 @@
  */
 export const WHATSAPP_NUMBER = "6285124522987";
 
+/** Ditampilkan apa adanya ke pembaca; WHATSAPP_NUMBER yang dipakai mesin. */
+export const WHATSAPP_TAMPIL = "+62 851-2452-2987";
+
+/**
+ * Alamat kanonis situs, dipakai metadataBase, robots.txt, dan sitemap.
+ *
+ * Pakai `||`, BUKAN `??`. Variabel yang ada di .env tapi belum diisi bernilai
+ * string kosong, bukan undefined — `??` akan meloloskannya dan new URL("")
+ * melempar "Invalid URL" yang menjatuhkan seluruh halaman.
+ *
+ * Garis miring di ujung dibuang supaya penggabungan URL tidak pernah
+ * menghasilkan "//" di tengah.
+ */
+export const ALAMAT_SITUS = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000"
+).replace(/\/+$/, "");
+
 export const HARGA_B2C = 380_000;
 export const HARGA_B2B = 3_500_000;
 
@@ -34,6 +51,22 @@ export const CTA = {
     href: waLink(
       "Halo, saya ingin diskusi kerja sama institusional / request demo JatayuGuard untuk museum atau penyelenggara pameran.",
     ),
+  },
+} as const;
+
+/**
+ * Jalur kontak yang ditampilkan di footer.
+ *
+ * Pengadaan museum & lembaga pemerintah menilai kelayakan vendor sebelum
+ * menghubungi: tanpa alamat dan penanggung jawab yang terbaca, formulir
+ * secanggih apa pun tidak akan diisi. Ini bukan hiasan footer.
+ */
+export const KONTAK = {
+  email: "jatayuguard.id@gmail.com",
+  lokasi: "Yogyakarta, Indonesia",
+  whatsapp: {
+    label: WHATSAPP_TAMPIL,
+    href: waLink("Halo JatayuGuard, saya ingin bertanya."),
   },
 } as const;
 

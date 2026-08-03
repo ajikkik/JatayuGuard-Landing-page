@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { ALAMAT_SITUS } from "@/lib/site";
 import "./globals.css";
 
 /* Display — hanya headline. Variable font, opsz dinaikkan di globals.css
@@ -29,12 +30,9 @@ const plexMono = IBM_Plex_Mono({
 /* og:image WAJIB berupa URL absolut — Facebook, WhatsApp, dan LinkedIn tidak
    mengikuti path relatif. Tanpa metadataBase, Next.js jatuh ke localhost dan
    pratinjau share akan kosong di produksi.
-   SEBELUM DEPLOY: isi NEXT_PUBLIC_SITE_URL dengan domain asli. */
-/* Pakai `||`, BUKAN `??`. Variabel yang ada di .env tapi belum diisi bernilai
-   string kosong, bukan undefined — `??` akan meloloskannya dan new URL("")
-   melempar "Invalid URL" yang menjatuhkan seluruh halaman. */
-const ALAMAT_SITUS =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
+   SEBELUM DEPLOY: isi NEXT_PUBLIC_SITE_URL dengan domain asli.
+   Nilainya dihitung di src/lib/site.ts supaya robots.ts dan sitemap.ts
+   memakai alamat yang persis sama. */
 
 export const metadata: Metadata = {
   metadataBase: new URL(ALAMAT_SITUS),
