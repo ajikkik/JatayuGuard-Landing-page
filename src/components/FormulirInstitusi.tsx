@@ -144,7 +144,10 @@ export function FormulirInstitusi() {
           rows={4}
           disabled={mengirim}
           aria-describedby="pesan-bantuan"
-          className="mt-2 w-full rounded-kartu border border-garis-terang bg-transparent px-3.5 py-2.5 text-malam disabled:opacity-50"
+          /* isian-kaca = permukaan yang sama persis dengan kartu paket
+             institusi di atasnya (lihat globals.css). Kalau diubah, ubah juga
+             di komponen Field di bawah supaya keempat field tetap seragam. */
+          className="isian-kaca mt-2 w-full rounded-kartu border border-garis-input px-3.5 py-2.5 text-malam disabled:opacity-50"
         />
         <p id="pesan-bantuan" className="mt-1.5 text-xs text-malam-redup">
           Jumlah unit, nama institusi, atau kebutuhan procurement lain.
@@ -246,9 +249,13 @@ function Field({
         disabled={nonaktif}
         aria-invalid={galat ? true : undefined}
         aria-describedby={[idGalat, idBantuan].filter(Boolean).join(" ") || undefined}
-        /* min-h 44px → target sentuh */
-        className={`mt-2 min-h-11 w-full rounded-kartu border bg-transparent px-3.5 py-2.5 text-malam disabled:opacity-50 ${
-          galat ? "border-soga" : "border-garis-terang"
+        /* min-h 44px → target sentuh.
+           border-garis-input (3.81:1), BUKAN garis-terang (1.15:1): batas
+           input adalah komponen antarmuka, bukan divider. Lihat catatan token
+           di globals.css. Permukaannya isian-kaca; border yang mengerjakan
+           keterbacaan. Samakan dengan textarea di atas kalau diubah. */
+        className={`isian-kaca mt-2 min-h-11 w-full rounded-kartu border px-3.5 py-2.5 text-malam disabled:opacity-50 ${
+          galat ? "border-soga" : "border-garis-input"
         }`}
         {...props}
       />

@@ -69,7 +69,7 @@ export function hitungRisiko(suhu: number, rh: number): HasilRisiko {
   } else if (faktor === "rh") {
     const arah =
       rh > RENTANG.rh.ideal
-        ? "Kelembaban di atas ambang. Serat menyerap uap air berlebih — risiko jamur, noda, dan warna merembes."
+        ? "Kelembaban di atas ambang. Serat menyerap uap air berlebih, sehingga muncul risiko jamur, noda, dan warna merembes."
         : "Udara terlalu kering. Serat kehilangan kelembaban alaminya, menjadi rapuh dan mudah patah saat dilipat.";
     const tindakan =
       status === "bahaya"
@@ -81,7 +81,7 @@ export function hitungRisiko(suhu: number, rh: number): HasilRisiko {
   } else {
     const arah =
       suhu > RENTANG.suhu.ideal
-        ? "Suhu di atas ambang. Reaksi kimia dalam serat dipercepat — warna lebih cepat pudar."
+        ? "Suhu di atas ambang. Reaksi kimia dalam serat dipercepat, sehingga warna lebih cepat pudar."
         : "Suhu di bawah ambang acuan. Pantau bersamaan dengan kelembaban, karena udara dingin cenderung menahan uap air.";
     const tindakan =
       status === "bahaya" && suhu > RENTANG.suhu.ideal

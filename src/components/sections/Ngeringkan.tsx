@@ -19,7 +19,7 @@ export function Ngeringkan() {
       aria-labelledby="ngeringkan-judul"
       className="tekstur-ngeringkan bg-mori text-malam"
     >
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:py-36">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <Ungkap className="max-w-2xl">
           <Eyebrow terang>{VALIDASI.eyebrow}</Eyebrow>
           <h2
@@ -34,11 +34,13 @@ export function Ngeringkan() {
           </p>
         </Ungkap>
 
-        {/* Metrik utama */}
+        {/* Metrik utama — angka memimpin section ini.
+            text-prada-gelap, BUKAN text-prada: di atas Mori, Prada asli hanya
+            2.01:1. Ketiga angka ini justru yang paling besar di halaman. */}
         <Ungkap sebagai="dl" berurut className="mt-16 grid gap-10 sm:grid-cols-3 sm:gap-8">
           {VALIDASI.metrik.map((m) => (
             <div key={m.label} className="border-t border-garis-terang pt-6">
-              <dd className="font-mono text-5xl text-prada tabular-nums lg:text-6xl">
+              <dd className="font-mono text-5xl text-prada-gelap tabular-nums lg:text-6xl">
                 {m.angka}
                 <span className="text-2xl text-malam-redup">{m.dari}</span>
               </dd>
@@ -48,38 +50,49 @@ export function Ngeringkan() {
           ))}
         </Ungkap>
 
-        {/* Validasi ahli — satu kutipan diangkat, bukan dua kartu setara.
-            Kutipan terkuat pantas dibaca sebagai pernyataan, bukan sebagai
-            salah satu dari dua kotak yang saling melemahkan. */}
-        <Ungkap className="mt-20 max-w-3xl">
-          <h3 className="font-mono text-xs tracking-[0.18em] text-malam-redup uppercase">
-            {VALIDASI.narasumberUnggulan.judul}
-          </h3>
-          <div className="mt-7 border-l-2 border-prada pl-7 sm:pl-9">
-            <blockquote className="font-display text-2xl text-pretty text-malam sm:text-3xl">
-              &ldquo;{VALIDASI.narasumberUnggulan.catatan}&rdquo;
-            </blockquote>
-            <p className="mt-6 text-sm font-medium text-malam">
-              {VALIDASI.narasumberUnggulan.nama}
-            </p>
-            <p className="mt-0.5 text-xs text-malam-redup">
-              {VALIDASI.narasumberUnggulan.jabatan}
-            </p>
-          </div>
+        {/* Selisih penyebut (57 vs 59) disebut sendiri, bukan dibiarkan
+            ditemukan pembaca. */}
+        <Ungkap className="mt-6">
+          <p className="max-w-2xl text-xs text-malam-redup">
+            {VALIDASI.catatanMetrik}
+          </p>
         </Ungkap>
 
-        <Ungkap className="mt-12 max-w-2xl">
+        {/* Masukan penguji — DIJAWAB, bukan digantung.
+            Sebelumnya kritik "sensor cahaya kurang akurat" jadi kutipan
+            terbesar di section ini dan justru menanam keraguan di titik
+            keputusan. Sekarang tiap catatan berpasangan dengan tanggapannya. */}
+        <Ungkap className="mt-20 max-w-3xl">
           <h3 className="font-mono text-xs tracking-[0.18em] text-malam-redup uppercase">
             {VALIDASI.masukan.judul}
           </h3>
-          <p className="mt-5 text-sm text-pretty text-malam-redup">
-            &ldquo;{VALIDASI.masukan.catatan}&rdquo;
+          <p className="mt-5 text-pretty text-malam-redup">
+            {VALIDASI.masukan.keterangan}
           </p>
-          <p className="mt-3 text-xs text-malam-redup">
-            <span className="font-medium text-malam">{VALIDASI.masukan.nama}</span>
-            {" · "}
-            {VALIDASI.masukan.jabatan}
-          </p>
+        </Ungkap>
+
+        <Ungkap berurut className="mt-10 grid max-w-4xl gap-8 md:grid-cols-2">
+          {VALIDASI.masukan.daftar.map((m) => (
+            <div key={m.nama} className="border-t border-garis-terang pt-7">
+              <blockquote className="border-l-2 border-garis-terang pl-5 text-pretty text-malam">
+                &ldquo;{m.catatan}&rdquo;
+              </blockquote>
+              <p className="mt-4 pl-5 text-xs text-malam-redup">
+                <span className="font-medium text-malam">{m.nama}</span>
+                {" · "}
+                {m.jabatan}
+              </p>
+
+              <div className="mt-6 border-l-2 border-prada-gelap pl-5">
+                <p className="font-mono text-[11px] tracking-[0.16em] text-malam-redup uppercase">
+                  Tanggapan kami
+                </p>
+                <p className="mt-2 text-sm text-pretty text-malam-redup">
+                  {m.tanggapan}
+                </p>
+              </div>
+            </div>
+          ))}
         </Ungkap>
 
         <Ungkap className="mt-14">

@@ -18,7 +18,7 @@ export function Nyanting() {
       aria-labelledby="nyanting-judul"
       className="tekstur-nyanting bg-malam-soga"
     >
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:py-36">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           {/* Kolom teks — selalu lebih dulu di DOM */}
           <Ungkap>
@@ -59,8 +59,15 @@ export function Nyanting() {
             </Ungkap>
           </Ungkap>
 
-          {/* Kolom visual — ambang kerusakan + garis canting */}
-          <Ungkap className="lg:pt-16">
+          {/* Kolom visual — ambang kerusakan + garis canting.
+
+              flex-col + mt-auto pada SVG: kolom kanan lebih pendek daripada
+              kolom kiri (yang menampung tiga statistik), dan `lg:pt-16` di
+              sini menambah selisihnya lagi. Akibatnya ada rongga mati hampir
+              setinggi satu layar di kanan bawah section. Dengan SVG didorong
+              ke dasar kolom, rongga itu terisi dan garis canting justru
+              berakhir sejajar dengan statistik terakhir di kiri. */}
+          <Ungkap className="lg:flex lg:flex-col lg:pt-16">
             <div className="kaca-gelap rounded-kartu p-6 sm:p-8">
               <h3 className="font-mono text-xs tracking-[0.18em] text-mori-redup uppercase">
                 {MASALAH.ambang.judul}
@@ -90,7 +97,7 @@ export function Nyanting() {
             <svg
               viewBox="0 0 420 200"
               aria-hidden="true"
-              className="mt-10 w-full"
+              className="mt-10 w-full lg:mt-auto lg:pt-10"
             >
               <g
                 fill="none"

@@ -37,7 +37,7 @@ import { SliderKondisi } from "./SliderKondisi";
 const MULAI_RETAK = [22, 34, 46, 58, 70, 82];
 const RENTANG_RETAK = 26;
 
-/* Titik akhir scrub gulir. Diverifikasi lewat hitungRisiko:
+/* Titik akhir scrub scroll. Diverifikasi lewat hitungRisiko:
    24°C/72%RH → indeks 7 (AMAN), 34°C/90%RH → indeks 77 (BAHAYA),
    melewati WASPADA di tengah. Itu busur penuh yang ingin ditunjukkan. */
 const AKHIR_SCRUB = { suhu: 34, rh: 90 } as const;
@@ -168,11 +168,11 @@ export function BatikRiskIndex({ gambarKain }: { gambarKain?: string | null }) {
     }
   }, [hasil.status, hematGerak]);
 
-  /* --- Scrub gulir: kain memburuk sendiri saat demo tertahan di layar ---
+  /* --- Scrub scroll: kain memburuk sendiri saat demo tertahan di layar ---
 
      INI SATU-SATUNYA ALASAN GSAP ADA DI PROYEK INI. anime.js v4 sanggup
      mengerjakan semua animasi lain di halaman, tapi ia tidak punya pin —
-     menahan section di layar sementara isinya berjalan mengikuti gulir.
+     menahan section di layar sementara isinya berjalan mengikuti scroll.
 
      Kendali diserahkan ke pengguna begitu ia menyentuh slider: scrub berhenti
      menimpa nilai, pin dibiarkan selesai sendiri. Mematikan ScrollTrigger di
@@ -211,7 +211,7 @@ export function BatikRiskIndex({ gambarKain }: { gambarKain?: string | null }) {
       });
 
       /* Pin hanya di layar lebar. Di ponsel demo sudah setinggi layar dan
-         menahannya lagi membuat pengguna merasa gulirnya macet. */
+         menahannya lagi membuat pengguna merasa scroll-nya macet. */
       const mm = gsap.matchMedia();
       mm.add("(min-width: 768px)", () => {
         const nilai = { maju: 0 };
@@ -228,6 +228,19 @@ export function BatikRiskIndex({ gambarKain }: { gambarKain?: string | null }) {
           pinSpacing: true,
           scrub: 0.6,
           animation: gsap.to(nilai, { maju: 1, ease: "none" }),
+          /* Kendali dikembalikan begitu demo benar-benar keluar layar.
+             Tanpa ini `dikuasaiPengguna` sekali disetel tidak pernah pulih:
+             pengunjung yang iseng menggeser slider di detik pertama kehilangan
+             koreografi utama section ini selamanya, termasuk kalau ia scroll
+             balik ke atas untuk menontonnya lagi. Reset hanya di tepi, bukan
+             saat masih terlihat, supaya scrub tidak pernah merebut slider dari
+             tangan yang sedang memegangnya. */
+          onLeave: () => {
+            dikuasaiPengguna.current = false;
+          },
+          onLeaveBack: () => {
+            dikuasaiPengguna.current = false;
+          },
           onUpdate: () => {
             if (dikuasaiPengguna.current) return;
             const p = nilai.maju;

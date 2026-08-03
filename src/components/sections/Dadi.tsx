@@ -23,7 +23,7 @@ export function Dadi() {
       aria-labelledby="dadi-judul"
       className="tekstur-dadi bg-mori-soga text-malam"
     >
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:py-36">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <Ungkap className="max-w-2xl">
           <Eyebrow terang>{PENUTUP.eyebrow}</Eyebrow>
           <h2
@@ -67,7 +67,15 @@ export function Dadi() {
                   {paket.untuk}
                 </p>
 
-                <p className="mt-7 font-mono text-4xl text-prada tabular-nums">
+                {/* Prada asli HANYA aman di kartu primer yang berlatar Malam
+                    (7.46:1). Di kartu institusi yang berlatar terang ia cuma
+                    1.78:1 — dan itu justru harga paling komersial di halaman
+                    ini. Varian -gelap dipakai di sana. */}
+                <p
+                  className={`mt-7 font-mono text-4xl tabular-nums ${
+                    primer ? "text-prada" : "text-prada-gelap"
+                  }`}
+                >
                   {paket.angka}
                 </p>
                 <p
@@ -79,11 +87,16 @@ export function Dadi() {
                 <ul className="mt-7 flex-1 space-y-3">
                   {paket.rincian.map((r) => (
                     <li key={r} className="flex items-start gap-2.5 text-sm">
+                      {/* Ikon menyampaikan makna (butir termasuk / tidak),
+                          jadi ia terikat minimum 3:1 untuk elemen non-teks —
+                          sama seperti harga di atas. */}
                       <CheckIcon
                         size={16}
                         weight="bold"
                         aria-hidden="true"
-                        className="mt-1 shrink-0 text-prada"
+                        className={`mt-1 shrink-0 ${
+                          primer ? "text-prada" : "text-prada-gelap"
+                        }`}
                       />
                       <span
                         className={primer ? "text-mori" : "text-malam-redup"}

@@ -55,10 +55,23 @@ function KainFoto({ gambar, className }: { gambar: string; className: string }) 
       role="img"
       aria-label="Foto kain batik yang menampilkan simulasi kerusakan mengikuti kondisi ruang penyimpanan"
     >
+      {/* Tetap <img> polos, bukan next/image: elemen ini menerima filter CSS
+          bervariabel yang di-set 60×/detik oleh anime.js, dan pembungkus
+          next/image menambah lapisan yang tidak dibutuhkan di jalur itu.
+
+          TAPI atributnya wajib lengkap. Tanpa loading="lazy", Next.js
+          ikut memasang <link rel=preload as=image> untuk berkas ini di
+          <head> — 153 KB yang berebut bandwidth dengan LCP hero, padahal
+          gambarnya baru terlihat tiga layar di bawah. width/height mencegah
+          pergeseran layout sebelum berkasnya turun. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={gambar}
         alt=""
+        width={1000}
+        height={622}
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
         style={{
           filter: "saturate(var(--jenuh, 1)) contrast(var(--kontras, 1))",

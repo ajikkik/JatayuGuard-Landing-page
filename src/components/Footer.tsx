@@ -17,8 +17,8 @@ export function Footer() {
               <Image
                 src={aset.logo}
                 alt=""
-                width={900}
-                height={512}
+                width={360}
+                height={205}
                 /* Lihat catatan sizes di Navbar: tanpa ini varian 1920px yang
                    diunduh untuk gambar setinggi 48px. */
                 sizes="84px"

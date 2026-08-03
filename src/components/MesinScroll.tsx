@@ -35,12 +35,30 @@ export function MesinScroll() {
 
     const lenis = new Lenis({
       /* Makin KECIL lerp, makin lambat & meresap gerakannya.
-         Default Lenis 0.1. Nilai 0.09 dari konsep hampir tidak terasa bedanya,
-         jadi diturunkan lagi supaya kesan "sabar/berat" benar-benar terbaca.
-         Rentang enak untuk disetel: 0.05 (sangat lambat) – 0.1 (default). */
-      lerp: 0.06,
-      /* Default 1. Makin kecil, makin sedikit jarak per putaran roda. */
-      wheelMultiplier: 0.8,
+         Default Lenis 0.1. Rentang enak: 0.05 (sangat lambat) – 0.1 (default).
+
+         Sempat disetel 0.06 + wheelMultiplier 0.8, dan itu terlalu jauh.
+         Terukur di halaman (satu gestur roda = 4 event wheel):
+
+                              jarak    berhenti total   capai 95%
+           0.06 + wheel 0.8   480px        1.952 ms          —
+           0.085 + wheel 1    600px        1.404 ms       594 ms
+
+         Halaman ini 7.500px alias 11 layar. Dengan setelan lama pengunjung
+         menanggung ~16 gestur yang masing-masing masih meluncur dua detik
+         setelah tangannya berhenti — yang terbaca bukan "sabar/berat"
+         melainkan "halaman ini tidak merespons". Mahal untuk audiens
+         institusional yang cuma mau cepat sampai ke harga.
+
+         Angka yang benar-benar terasa adalah kolom terakhir: ekor lerp itu
+         asimtotik, jadi "berhenti total" menghitung pergerakan sub-piksel yang
+         tidak terlihat siapa pun. Yang dirasakan pengguna ±600 ms, dan 99%
+         jarak tercapai di 915 ms.
+
+         wheelMultiplier dikembalikan ke default supaya jarak per gestur tidak
+         ikut dipotong — itu pengali kedua yang membuat setelan lama terasa
+         jauh lebih lambat daripada angka lerp-nya saja. */
+      lerp: 0.085,
       autoRaf: true,
       /* Jangan haluskan scroll di dalam elemen yang memang punya scroll
          sendiri, supaya tidak berebut kendali. */

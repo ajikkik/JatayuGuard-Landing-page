@@ -34,16 +34,16 @@ export function Navbar() {
           /* min-w-0 membuat logo yang boleh menyusut kalau ruang tetap kurang,
              bukan tombol CTA di kanan. */
           className="flex min-w-0 items-center gap-2.5"
-          aria-label="JatayuGuard — kembali ke atas"
+          aria-label="JatayuGuard, kembali ke atas"
         >
           {aset.logo && (
             <Image
               src={aset.logo}
               alt=""
-              width={900}
-              height={512}
+              width={360}
+              height={205}
               priority
-              /* width/height di atas menjaga rasio asli file (900:512), TAPI
+              /* width/height di atas menjaga rasio asli file (360:205), TAPI
                  tanpa `sizes` browser mengira gambar selebar viewport dan
                  mengunduh varian 1920px — ~100 KB untuk logo yang tampil
                  selebar 63px, dan `priority` membuatnya ikut menahan render

@@ -39,6 +39,19 @@
      gelap. Hex asli tetap dipakai untuk fill motif, stroke, dan background. */
   --color-soga-terang: #c96a52; /* 4.90:1 di atas Malam */
   --color-lumut-terang: #6fa97f; /* 6.62:1 di atas Malam */
+
+  /* --- Varian teks (WCAG AA di atas latar TERANG) ---
+     Cerminan dari dua varian di atas: Prada GAGAL total sebagai teks di atas
+     latar terang — 2.01:1 di atas Mori dan 1.78:1 di atas Mori-soga, padahal
+     ia dipakai justru untuk "angka penting" yang semuanya berada di section
+     terang (metrik validasi di Ngeringkan, harga paket institusi di Dadi).
+     Prada asli tetap dipakai apa adanya di atas Malam & Indigo (6.77–7.46:1).
+
+     Nilai ini sengaja setara emas prada yang menua — bukan cokelat — dan
+     dipilih agar lolos 4.5:1 di SEMUA latar terang yang ada, bukan sekadar
+     3:1 yang dibutuhkan teks besar. Dengan begitu token ini aman dipakai
+     ulang untuk teks kecil dan ikon tanpa perlu dicek ulang tiap kali. */
+  --color-prada-gelap: #7a5a18; /* 5.24:1 di Mori · 4.66:1 di Mori-soga */
   /* CATATAN: keduanya HANYA aman di atas Malam, bukan di atas Indigo
      (2.59:1 & 3.50:1 — gagal AA). Panel demo Batik Risk Index karena itu
      memakai bg-malam/85, bukan bg-malam/25, supaya permukaannya mendekati
@@ -54,6 +67,20 @@
   /* --- Garis --- */
   --color-garis-gelap: #3a2e26; /* divider di atas Malam */
   --color-garis-terang: #d9cdb8; /* divider di atas Mori  */
+
+  /* --- Garis BATAS KONTROL, bukan divider ---
+     Dua garis di atas sengaja lirih: tugasnya memisahkan blok, dan pemisah
+     dekoratif memang tidak terikat rasio kontras apa pun.
+
+     Batas input BEDA URUSAN. Ia satu-satunya penanda "di sini Anda mengetik",
+     jadi WCAG 1.4.11 mengikatnya di minimum 3:1 seperti komponen antarmuka
+     lain. Memakai garis-terang untuk itu menghasilkan 1.15:1 di atas
+     Mori-soga — praktis tidak terlihat, dan formulir jadi tampak seperti
+     deretan label yang menggantung tanpa kotak isian.
+
+     Nilai ini TIDAK boleh dipakai untuk divider. Kalau semua pemisah ikut
+     segelap ini, halaman langsung terbaca ramai dan kehilangan ketenangannya. */
+  --color-garis-input: #7a6a58; /* 3.81:1 di Mori-soga · 4.29:1 di Mori */
 
   /* --- Tipografi --- */
   --font-display: var(--font-fraunces); /* headline SAJA */
@@ -109,6 +136,18 @@ body {
   outline: 2px solid var(--color-prada);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Prada hanya aman sebagai cincin fokus di atas latar GELAP (7.46:1 di Malam).
+   Di dua section terang ia jatuh ke 1.78–2.01:1, jauh di bawah 3:1 yang
+   diwajibkan untuk indikator fokus. Akibatnya pengguna keyboard kehilangan
+   jejak posisinya justru di section berisi formulir dan tombol harga —
+   tempat yang paling butuh navigasi keyboard.
+
+   Disasar lewat class tekstur, bukan id section, supaya aturannya ikut
+   sendiri kalau section dipindah atau ditambah. */
+:where(.tekstur-ngeringkan, .tekstur-dadi) :focus-visible {
+  outline-color: var(--color-prada-gelap);
 }
 
 ::selection {
@@ -205,6 +244,25 @@ body {
   box-shadow:
     inset 0 1px 0 0 rgb(255 255 255 / 0.6),
     0 10px 30px -16px color-mix(in srgb, var(--color-malam) 45%, transparent);
+}
+
+/* Permukaan isian formulir — SENGAJA memakai putih/55 + kaca yang sama persis
+   dengan .kaca-terang, supaya field terbaca sebagai bahan yang sama dengan
+   kartu paket institusi tepat di atasnya.
+
+   Kuncinya justru backdrop-filter, bukan angka transparansinya. Putih/55
+   polos tanpa filter menghasilkan rgb(246 238 231) yang terbaca dingin dan
+   datar; dengan saturate(140%), krem di belakangnya dinaikkan saturasinya
+   lebih dulu sehingga hasilnya rgb(248 238 228) — warna kartu itu sendiri.
+
+   Yang TIDAK diambil dari .kaca-terang: tepi putih/70 dan box-shadow-nya.
+   Tepi kaca putih di atas Mori-soga jauh di bawah 3:1, padahal batas input
+   terikat WCAG 1.4.11. Border tetap dikerjakan border-garis-input di
+   komponen; class ini murni soal permukaan. */
+.isian-kaca {
+  background-color: color-mix(in srgb, white 55%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
 }
 
 /* Tanpa dukungan backdrop-filter (Firefox lama, beberapa browser in-app),

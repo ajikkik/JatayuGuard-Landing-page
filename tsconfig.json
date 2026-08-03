@@ -6,6 +6,12 @@
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
+    // Dibutuhkan file *.test.ts. `node --test` menjalankan TypeScript dengan
+    // melucuti anotasi tipe, bukan meng-compile-nya, jadi ia TIDAK menebak
+    // ekstensi: impor harus ditulis lengkap "./risiko.ts". Tanpa opsi ini
+    // tsc menolak bentuk itu (TS5097). Aman dipasang karena "noEmit": true —
+    // tidak ada berkas .js yang dihasilkan yang bisa salah menunjuk.
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",

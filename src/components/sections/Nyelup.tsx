@@ -28,7 +28,7 @@ export function Nyelup() {
       aria-labelledby="nyelup-judul"
       className="tekstur-nyelup"
     >
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:py-36">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <Ungkap className="max-w-2xl">
           <Eyebrow>{SOLUSI.eyebrow}</Eyebrow>
           <h2
@@ -106,8 +106,8 @@ export function Nyelup() {
               <Image
                 src={aset.purwarupa}
                 alt="Purwarupa JatayuGuard: casing 3D print berbentuk gunungan dengan layar dan sensor cahaya, diletakkan di atas kain batik parang."
-                width={1600}
-                height={1600}
+                width={1100}
+                height={1100}
                 sizes="(min-width: 1024px) 34vw, (min-width: 640px) 90vw, 100vw"
                 className="w-full rounded-kartu object-cover"
               />

@@ -24,6 +24,14 @@ export function Gunungan({
         src={gambar}
         alt=""
         aria-hidden="true"
+        /* Dimensi asli berkas (900×1125). Ukuran tampilnya tetap diatur
+           className; ini murni supaya browser tahu rasionya sebelum berkas
+           turun, jadi tidak ada pergeseran layout di hero.
+           Sengaja TIDAK lazy: gunungan justru elemen hero paling awal, dan
+           preload yang dipasang Next.js untuknya memang diinginkan. */
+        width={900}
+        height={1125}
+        decoding="async"
         className={className}
         /* Sisi kanan dicerminkan. Transform ada di <img>, bukan di pembungkus,
            supaya tidak bertabrakan dengan transform yang digarap anime.js. */
