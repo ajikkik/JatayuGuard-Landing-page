@@ -30,8 +30,8 @@ export function Dadi() {
             id="dadi-judul"
             className="font-display mt-7 text-3xl font-semibold text-balance text-malam sm:text-4xl lg:text-5xl"
           >
-            {PENUTUP.judul}{" "}
-            <span className="text-soga">{PENUTUP.judulAksen}</span>
+            {/* Polos — lihat catatan rumus aksen di Nyanting. */}
+            {PENUTUP.judul} {PENUTUP.judulAksen}
           </h2>
           <p className="mt-6 text-pretty text-malam-redup">
             {PENUTUP.deskripsi}
@@ -54,8 +54,11 @@ export function Dadi() {
                     : "kaca-terang"
                 }`}
               >
+                {/* Sans: data di kartu ini adalah harganya, dan harga itu yang
+                    memakai mono. Nama paket ikut mono membuat keduanya setara
+                    padahal tidak. */}
                 <h3
-                  className={`font-mono text-xs tracking-[0.18em] uppercase ${
+                  className={`text-sm font-medium ${
                     primer ? "text-mori-redup" : "text-malam-redup"
                   }`}
                 >
@@ -152,7 +155,7 @@ export function Dadi() {
 
               <dl className="mt-9 space-y-5 border-t border-garis-terang pt-7">
                 <div>
-                  <dt className="font-mono text-[11px] tracking-[0.16em] text-malam-redup uppercase">
+                  <dt className="text-sm font-medium text-malam">
                     Waktu balasan
                   </dt>
                   <dd className="mt-1.5 text-sm text-malam">
@@ -160,7 +163,7 @@ export function Dadi() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[11px] tracking-[0.16em] text-malam-redup uppercase">
+                  <dt className="text-sm font-medium text-malam">
                     Yang bisa diminta
                   </dt>
                   <dd className="mt-1.5 text-sm text-malam">

@@ -60,9 +60,14 @@ export function Navbar() {
         <ul className="hidden items-center gap-7 md:flex">
           {NAV.map((item) => (
             <li key={item.id}>
+              {/* min-h-11 (44px) — target sentuh. Versi sebelumnya hanya
+                  setinggi barisnya sendiri (18px terukur), jadi satu-satunya
+                  elemen interaktif di halaman yang melanggar syarat 44×44px
+                  di design system §6. Muat tanpa menggeser apa pun: navbar
+                  sudah min-h-16. */}
               <a
                 href={`#${item.id}`}
-                className="text-sm text-mori-redup transition-colors duration-200 hover:text-mori"
+                className="flex min-h-11 items-center text-sm text-mori-redup transition-colors duration-200 hover:text-mori"
               >
                 {item.label}
               </a>

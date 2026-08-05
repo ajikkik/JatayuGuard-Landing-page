@@ -24,7 +24,14 @@ export function Nglorod() {
 
       {/* Simetris — pilihan pemilik produk. Dua kayon mengapit kiri-kanan,
           jadi sumbu tengah memang punya alasan struktural di sini.
-          Yang tetap dihapus: tagline mono di antara paragraf dan CTA. */}
+          Yang tetap dihapus: tagline mono di antara paragraf dan CTA.
+
+          EMPAT elemen, tidak lebih: eyebrow, judul, paragraf, tombol. Trust
+          marker sengaja dipindah KELUAR dari blok ini (lihat di bawah).
+          Sebelumnya ia elemen kelima di dalam tinggi 100dvh, dan hasilnya
+          terukur: di layar 1536×674 blok hero setinggi 709px, jadi tombol dan
+          pil kredibilitas terdorong keluar viewport. Hero yang menuntut scroll
+          untuk menemukan tombolnya sendiri kehilangan alasan keberadaannya. */}
       <div className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-3xl flex-col justify-center px-5 py-20 text-center sm:px-8 sm:py-28">
         <div className="flex justify-center">
           <Eyebrow>{HERO.eyebrow}</Eyebrow>
@@ -64,16 +71,19 @@ export function Nglorod() {
             Lihat cara kerjanya
           </CtaSekunderGelap>
         </div>
+      </div>
 
-        {/* Trust marker — sinyal kredibilitas sebelum scroll */}
-        <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+      {/* Trust marker — tetap di paruh atas halaman (brief §2: audiens
+          institusional butuh sinyal kredibilitas cepat), tapi sebagai pita
+          sendiri TEPAT di bawah hero, bukan elemen kelima di dalamnya.
+
+          Pil berbingkai diganti satu baris teks biasa dengan pemisah tipis.
+          Tiga kapsul mono berjajar terbaca sebagai badge template; isinya
+          sendiri sudah cukup kuat tanpa bungkus. */}
+      <div className="relative border-t border-garis-gelap">
+        <ul className="mx-auto flex max-w-3xl flex-col items-center gap-x-8 gap-y-2 px-5 py-5 text-center text-sm text-mori-redup sm:flex-row sm:justify-center sm:px-8">
           {HERO.trust.map((item) => (
-            <li
-              key={item}
-              className="rounded-full border border-garis-gelap px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-mori-redup"
-            >
-              {item}
-            </li>
+            <li key={item}>{item}</li>
           ))}
         </ul>
       </div>

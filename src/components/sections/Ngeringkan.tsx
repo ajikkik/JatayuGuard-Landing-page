@@ -26,8 +26,8 @@ export function Ngeringkan() {
             id="ngeringkan-judul"
             className="font-display mt-7 text-3xl font-semibold text-balance text-malam sm:text-4xl lg:text-5xl"
           >
-            {VALIDASI.judul}{" "}
-            <span className="text-soga">{VALIDASI.judulAksen}</span>
+            {/* Polos — lihat catatan rumus aksen di Nyanting. */}
+            {VALIDASI.judul} {VALIDASI.judulAksen}
           </h2>
           <p className="mt-6 text-pretty text-malam-redup">
             {VALIDASI.deskripsi}
@@ -63,7 +63,7 @@ export function Ngeringkan() {
             terbesar di section ini dan justru menanam keraguan di titik
             keputusan. Sekarang tiap catatan berpasangan dengan tanggapannya. */}
         <Ungkap className="mt-20 max-w-3xl">
-          <h3 className="font-mono text-xs tracking-[0.18em] text-malam-redup uppercase">
+          <h3 className="font-display text-2xl text-malam">
             {VALIDASI.masukan.judul}
           </h3>
           <p className="mt-5 text-pretty text-malam-redup">
@@ -84,7 +84,7 @@ export function Ngeringkan() {
               </p>
 
               <div className="mt-6 border-l-2 border-prada-gelap pl-5">
-                <p className="font-mono text-[11px] tracking-[0.16em] text-malam-redup uppercase">
+                <p className="text-sm font-medium text-malam">
                   Tanggapan kami
                 </p>
                 <p className="mt-2 text-sm text-pretty text-malam-redup">

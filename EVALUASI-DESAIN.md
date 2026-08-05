@@ -99,6 +99,21 @@ dengan jarak seragam. Ini susunan hero paling kanonik yang ada.
 
 Diurutkan dari dampak terbesar per satuan usaha.
 
+> **Status per 5 Agustus 2026.** R2, R3, R4, dan bagian hero dari R6 sudah
+> dikerjakan dan diverifikasi di halaman terender (bukan lagi dari kode saja).
+> Angka sesudahnya diukur langsung di DOM:
+>
+> | | Sebelum | Sesudah |
+> |---|---|---|
+> | Label mono-uppercase-tracking | 16 | 1 (`Batik Risk Index`) |
+> | Simpul teks ber-`font-mono` | 50 | 30, semuanya angka/satuan/kode komponen |
+> | Judul berklausa aksen warna | 5 dari 5 | 1 (hero saja) |
+> | Tinggi blok hero @1536×674 | 709px (tombol terdorong keluar) | 561px sampai dasar tombol |
+> | Tautan nav gagal 44px | 4 | 0 |
+> | Pasangan teks gagal kontras AA | 0 | 0 (tidak berubah) |
+>
+> R1, R5, dan R7 belum dikerjakan.
+
 ### R1 — Bongkar rumus pembuka section
 **Dampak: sangat tinggi · Usaha: sedang**
 
@@ -177,6 +192,22 @@ Agar tidak ikut dibongkar saat revisi:
 
 ## 6. Sisa pekerjaan sebelum deploy
 
+- [ ] **`public/aset/batik-kain.jpg` bukan foto kain.** Isinya grafik vektor
+      parang hitam-putih murni. Dua akibatnya nyata: (1) simulasi kerusakan
+      praktis tidak bekerja di sana — `saturate()` tidak punya warna untuk
+      diturunkan dan `multiply` tidak menggigit area hitam, jadi tinggal
+      lapisan `color` dan garis retak yang terlihat; (2) putih murni di atas
+      section Indigo menjadikannya objek paling terang di halaman, mengalahkan
+      demo yang seharusnya jadi puncak hierarki. Ganti dengan foto kain
+      sungguhan (lihat `public/aset/README.md` untuk spesifikasi).
+- [ ] Label CTA `Request Demo` masih bahasa Inggris di halaman yang seluruhnya
+      berbahasa Indonesia (navbar, kartu Paket Institusi). Sengaja TIDAK
+      diubah: label CTA & nav menyangkut merek dan bisa dipakai analitik.
+      Putuskan sendiri — kalau diganti, ubah di `src/lib/site.ts` (`CTA.institusi`),
+      termasuk `labelPendek` dan pesan WhatsApp pre-filled-nya.
+- [ ] Uji tampilan di ponsel fisik. Peninjauan terakhir tidak bisa mengecilkan
+      jendela browser di bawah ~1250px, jadi lebar 360/390px hanya diperiksa
+      lewat iframe, bukan perangkat sungguhan.
 - [x] Isi nomor WhatsApp di `src/lib/site.ts` (+62 851-2452-2987)
 - [ ] Isi env formulir kontak — lihat `.env.example`
 - [ ] Verifikasi lisensi gambar batik untuk penggunaan komersial

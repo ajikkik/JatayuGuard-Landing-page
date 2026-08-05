@@ -35,8 +35,8 @@ export function Nyelup() {
             id="nyelup-judul"
             className="font-display mt-7 text-3xl font-semibold text-balance text-mori sm:text-4xl lg:text-5xl"
           >
-            {SOLUSI.judul}{" "}
-            <span className="text-prada">{SOLUSI.judulAksen}</span>
+            {/* Polos — lihat catatan rumus aksen di Nyanting. */}
+            {SOLUSI.judul} {SOLUSI.judulAksen}
           </h2>
           <p className="mt-6 text-pretty text-mori-redup">{SOLUSI.deskripsi}</p>
         </Ungkap>

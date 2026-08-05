@@ -295,7 +295,7 @@ export function BatikRiskIndex({ gambarKain }: { gambarKain?: string | null }) {
           tetap terlihat penuh. Di desktop kontrol pindah ke kiri. */}
       <div ref={kainRef} className="order-1 lg:order-2 will-change-transform">
         <MotifKain className="w-full rounded-kartu" gambar={gambarKain} />
-        <p className="mt-3 text-center font-mono text-[11px] text-mori-redup">
+        <p className="mt-3 text-center text-xs text-mori-redup">
           {gambarKain
             ? "Simulasi kerusakan pada kain asli, mengikuti nilai di samping"
             : "Motif parang bereaksi langsung terhadap nilai di samping"}

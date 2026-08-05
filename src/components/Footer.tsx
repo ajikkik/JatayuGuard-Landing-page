@@ -28,7 +28,7 @@ export function Footer() {
             <p className="font-display text-lg font-semibold text-mori">
               Jatayu<span className="text-prada">Guard</span>
             </p>
-            <p className="mt-2 max-w-xs font-mono text-xs tracking-wide text-mori-redup">
+            <p className="mt-2 max-w-xs text-sm text-mori-redup">
               {HERO.tagline}
             </p>
           </div>
@@ -38,7 +38,7 @@ export function Footer() {
               punya satu pun cara menghubungi, dan ketiadaan alamat terbaca
               sebagai vendor yang belum jelas. */}
           <div>
-            <h2 className="font-mono text-[11px] tracking-[0.16em] text-mori-redup uppercase">
+            <h2 className="text-sm font-medium text-mori">
               Kontak
             </h2>
             <ul className="mt-3 text-sm">
@@ -69,7 +69,7 @@ export function Footer() {
           {/* Di ponsel menu utama tersembunyi di balik tombol; daftar ini jadi
               jalan pulang bagi yang sudah terlanjur sampai bawah. */}
           <div>
-            <h2 className="font-mono text-[11px] tracking-[0.16em] text-mori-redup uppercase">
+            <h2 className="text-sm font-medium text-mori">
               Halaman
             </h2>
             <ul className="mt-3 text-sm">

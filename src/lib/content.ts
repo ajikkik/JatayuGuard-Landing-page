@@ -8,8 +8,13 @@ export const HERO = {
   tagline: "Teknologi Presisi, Garda Terdepan Pelindung Budaya",
   judul: "Batik rusak diam-diam,",
   judulAksen: "jauh sebelum terlihat.",
+  /* 19 kata, 2–3 baris. Versi sebelumnya 30 kata dan jatuh jadi empat baris
+     penuh di tengah hero: paragraf terpanjang di halaman duduk tepat di antara
+     headline dan tombol, di satu-satunya tempat yang tidak boleh melambat.
+     Isi yang dipangkas ("baru disadari setelah nilai aset budaya itu hilang")
+     bukan hilang — itu persis yang dikerjakan section Nyanting di bawahnya. */
   deskripsi:
-    "Serat alami batik bersifat higroskopis. Penyimpangan suhu dan kelembaban yang berkepanjangan mempercepat kerusakan serat serta memudarkan warna, dan baru disadari setelah nilai aset budaya itu hilang.",
+    "Serat alami batik menyerap lembap. Suhu dan kelembaban yang menyimpang memudarkan warna serta melapukkan serat tanpa tanda kasat mata.",
   /* Trust marker muncul di hero, bukan ditunda sampai section 4 (brief §2). */
   trust: [
     "Produk lokal Yogyakarta",

@@ -28,11 +28,13 @@ export function Nyanting() {
               id="nyanting-judul"
               className="font-display mt-7 text-3xl font-semibold text-balance text-mori sm:text-4xl lg:text-5xl"
             >
-              {MASALAH.judul}{" "}
-              {/* Aturan aksen judul: latar gelap → Prada, latar terang → Soga.
-                  Section ini dulu memakai Soga-terang dan jadi satu-satunya
-                  penyimpangan di antara tiga section gelap. */}
-              <span className="text-prada">{MASALAH.judulAksen}</span>
+              {/* Judul polos, tanpa klausa berwarna aksen.
+                  Rumus "kalimat + klausa Prada/Soga" dipakai di KELIMA section
+                  sebelumnya (EVALUASI §2.3). Sekali itu penekanan; lima kali
+                  itu rumus, dan rumus terlihat. Aksen sekarang disisakan untuk
+                  hero saja — satu-satunya judul yang memang perlu menahan mata
+                  lebih lama. Di sini hierarki dibawa ukuran dan ruang. */}
+              {MASALAH.judul} {MASALAH.judulAksen}
             </h2>
 
             <p className="mt-6 max-w-lg text-pretty text-mori-redup">
@@ -69,7 +71,10 @@ export function Nyanting() {
               berakhir sejajar dengan statistik terakhir di kiri. */}
           <Ungkap className="lg:flex lg:flex-col lg:pt-16">
             <div className="kaca-gelap rounded-kartu p-6 sm:p-8">
-              <h3 className="font-mono text-xs tracking-[0.18em] text-mori-redup uppercase">
+              {/* Sans, bukan mono. Mono dipesan untuk DATA — dan di kartu ini
+                  data-nya adalah dua angka besar tepat di bawahnya. Judulnya
+                  ikut mono justru melemahkan penanda itu. */}
+              <h3 className="text-sm font-medium text-mori-redup">
                 {MASALAH.ambang.judul}
               </h3>
 
