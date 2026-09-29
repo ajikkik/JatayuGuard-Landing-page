@@ -1,131 +1,84 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { AWAL, RENTANG, campurHex, hitungRisiko } from "./risiko.ts";
+import { AMBANG_BAWAAN, hitungBri, skorRh, skorSuhu, skorUv, statusDari } from "./risiko.ts";
 
 /**
- * Unit test Batik Risk Index.
- *
- * Dijalankan dengan `npm test` → `node --test`. Node 24 melucuti anotasi tipe
- * TypeScript sendiri, jadi tidak ada runner, transpiler, atau dependensi
- * tambahan yang perlu dipasang.
- *
- * Kenapa file ini ada: `hitungRisiko` adalah satu-satunya logika bisnis di
- * proyek ini — ia yang menentukan apakah kurator diberi tahu koleksinya dalam
- * bahaya atau tidak. Kalau ambangnya bergeser tanpa sengaja, tidak ada yang
- * gagal: halaman tetap build, tetap lolos lint, tetap tampil rapi, dan hanya
- * berbohong. Karena itu yang diuji di bawah bukan angka persis melainkan
- * SIFAT yang harus selalu benar.
+ * Batik Risk Index harus sama persis dengan Persamaan (1)-(4) di artikel
+ * FIKSI 2026. Semua kasus bernama di bawah diambil dari pembacaan nyata di
+ * artikel (§4.1.2 dan Gambar 4d). Kalau salah satu gagal, situs menampilkan
+ * angka yang berbeda dari yang dibaca juri dan pembeli.
  */
 
-describe("hitungRisiko", () => {
-  it("menganggap kondisi acuan (20°C, 65% RH) sepenuhnya aman", () => {
-    const h = hitungRisiko(RENTANG.suhu.ideal, RENTANG.rh.ideal);
-    assert.equal(h.indeks, 0);
-    assert.equal(h.status, "aman");
-    assert.equal(h.label, "AMAN");
-    /* Tanpa penyimpangan tidak boleh ada faktor dominan — kalau ada, catatan
-       akan menuduh salah satu variabel padahal keduanya sempurna. */
-    assert.equal(h.faktor, null);
+const LEMARI_UTARA = { ...AMBANG_BAWAAN, rh: 60 };
+
+describe("kasus dari artikel", () => {
+  const kasus = [
+    { nama: "Lemari Barat", baca: { suhu: 29.9, rh: 74.8, uv: 0 }, ambang: AMBANG_BAWAAN, nilai: 50, status: "waspada" },
+    { nama: "Lemari Timur", baca: { suhu: 30.4, rh: 58.5, uv: 0.46 }, ambang: AMBANG_BAWAAN, nilai: 30, status: "aman" },
+    { nama: "Lemari Utara", baca: { suhu: 30.3, rh: 62.2, uv: 0 }, ambang: LEMARI_UTARA, nilai: 65, status: "waspada" },
+    { nama: "notifikasi Telegram", baca: { suhu: 30.6, rh: 69.1, uv: 0 }, ambang: AMBANG_BAWAAN, nilai: 48, status: "waspada" },
+    { nama: "Barat terkoreksi", baca: { suhu: 30.1, rh: 75.4, uv: 0 }, ambang: AMBANG_BAWAAN, nilai: 65, status: "waspada" },
+    { nama: "Timur terkoreksi", baca: { suhu: 30.6, rh: 56.1, uv: 0 }, ambang: AMBANG_BAWAAN, nilai: 30, status: "aman" },
+    { nama: "Utara terkoreksi", baca: { suhu: 30.5, rh: 61.8, uv: 0 }, ambang: LEMARI_UTARA, nilai: 65, status: "waspada" },
+  ] as const;
+
+  for (const k of kasus) {
+    it(`${k.nama} → ${k.nilai} ${k.status}`, () => {
+      const h = hitungBri(k.baca, k.ambang);
+      assert.equal(h.nilai, k.nilai);
+      assert.equal(h.status, k.status);
+    });
+  }
+});
+
+describe("batas skor", () => {
+  it("suhu: 0 sampai Tmax−2, 15 sampai Tmax, 30 di atasnya", () => {
+    assert.equal(skorSuhu(28, 30), 0);
+    assert.equal(skorSuhu(28.01, 30), 15);
+    assert.equal(skorSuhu(30, 30), 15);
+    assert.equal(skorSuhu(30.01, 30), 30);
   });
 
-  it("tidak menghukum penyimpangan yang masih di dalam pita toleransi", () => {
-    const suhu = RENTANG.suhu.ideal + RENTANG.suhu.toleransi;
-    const rh = RENTANG.rh.ideal + RENTANG.rh.toleransi;
-    assert.equal(hitungRisiko(suhu, rh).indeks, 0);
+  it("kelembapan: 0 sampai Hmax−5, 18 sampai Hmax, 35 di atasnya", () => {
+    assert.equal(skorRh(65, 70), 0);
+    assert.equal(skorRh(65.1, 70), 18);
+    assert.equal(skorRh(70, 70), 18);
+    assert.equal(skorRh(70.1, 70), 35);
   });
 
-  it("memperlakukan penyimpangan ke dua arah secara setara", () => {
-    const atas = hitungRisiko(RENTANG.suhu.ideal + 10, RENTANG.rh.ideal);
-    const bawah = hitungRisiko(RENTANG.suhu.ideal - 10, RENTANG.rh.ideal);
-    assert.equal(atas.indeks, bawah.indeks);
-  });
-
-  it("naik monoton seiring kelembaban menjauh dari ambang", () => {
-    let sebelumnya = -1;
-    for (let rh = RENTANG.rh.ideal; rh <= RENTANG.rh.max; rh++) {
-      const { indeks } = hitungRisiko(RENTANG.suhu.ideal, rh);
-      assert.ok(
-        indeks >= sebelumnya,
-        `indeks turun di RH ${rh}: ${indeks} < ${sebelumnya}`,
-      );
-      sebelumnya = indeks;
-    }
-  });
-
-  it("membobot kelembaban lebih berat daripada suhu", () => {
-    /* Serat alami higroskopis (proposal §1). Kalau bobotnya pernah tertukar,
-       demo akan meremehkan justru variabel yang paling merusak. */
-    const rhEkstrem = hitungRisiko(RENTANG.suhu.ideal, RENTANG.rh.max);
-    const suhuEkstrem = hitungRisiko(RENTANG.suhu.max, RENTANG.rh.ideal);
-    assert.ok(
-      rhEkstrem.indeks > suhuEkstrem.indeks,
-      `RH ekstrem (${rhEkstrem.indeks}) harus > suhu ekstrem (${suhuEkstrem.indeks})`,
-    );
-  });
-
-  it("menunjuk variabel yang paling menyumbang risiko", () => {
-    assert.equal(hitungRisiko(RENTANG.suhu.ideal, 90).faktor, "rh");
-    assert.equal(hitungRisiko(38, RENTANG.rh.ideal).faktor, "suhu");
-  });
-
-  it("bertahan di 0–100 di seluruh rentang slider", () => {
-    for (let s = RENTANG.suhu.min; s <= RENTANG.suhu.max; s += RENTANG.suhu.step) {
-      for (let r = RENTANG.rh.min; r <= RENTANG.rh.max; r += RENTANG.rh.step) {
-        const { indeks } = hitungRisiko(s, r);
-        assert.ok(
-          indeks >= 0 && indeks <= 100 && Number.isInteger(indeks),
-          `indeks di luar batas pada ${s}°C / ${r}%: ${indeks}`,
-        );
-      }
-    }
-  });
-
-  it("melewati ketiga status di seluruh rentang, tanpa ada yang mustahil dicapai", () => {
-    const terlihat = new Set<string>();
-    for (let s = RENTANG.suhu.min; s <= RENTANG.suhu.max; s += RENTANG.suhu.step) {
-      for (let r = RENTANG.rh.min; r <= RENTANG.rh.max; r += RENTANG.rh.step) {
-        terlihat.add(hitungRisiko(s, r).status);
-      }
-    }
-    assert.deepEqual([...terlihat].sort(), ["aman", "bahaya", "waspada"]);
-  });
-
-  it("memberi arah tindakan, bukan sekadar vonis, saat status BAHAYA", () => {
-    const h = hitungRisiko(RENTANG.suhu.max, RENTANG.rh.max);
-    assert.equal(h.status, "bahaya");
-    assert.match(h.catatan, /sekarang\.$/);
-  });
-
-  it("tidak membingkai kondisi AMAN sebagai ancaman", () => {
-    /* Kalau penyimpangan kecil pun ditulis menakutkan, indikatornya kehilangan
-       arti dan pengguna berhenti mempercayainya. */
-    const h = hitungRisiko(AWAL.suhu, AWAL.rh);
-    assert.equal(h.status, "aman");
-    assert.doesNotMatch(h.catatan, /risiko|bahaya|rapuh|jamur/i);
-  });
-
-  it("memulai demo di kondisi yang sedikit meleset tapi masih aman", () => {
-    /* Kalau AWAL pernah digeser sampai WASPADA, kesan pertama demo berubah
-       total: pengunjung disambut peringatan, bukan ajakan bereksperimen. */
-    const h = hitungRisiko(AWAL.suhu, AWAL.rh);
-    assert.equal(h.status, "aman");
-    assert.ok(h.indeks > 0, "AWAL sengaja tidak persis di ambang acuan");
+  it("UV: 0 di bawah separuh Umax, 18 mulai separuh, 35 mulai Umax", () => {
+    assert.equal(skorUv(0.99, 2), 0);
+    assert.equal(skorUv(1, 2), 18);
+    assert.equal(skorUv(1.99, 2), 18);
+    assert.equal(skorUv(2, 2), 35);
   });
 });
 
-describe("campurHex", () => {
-  it("mengembalikan warna ujung apa adanya", () => {
-    assert.equal(campurHex("#000000", "#ffffff", 0), "rgb(0 0 0)");
-    assert.equal(campurHex("#000000", "#ffffff", 1), "rgb(255 255 255)");
+describe("status", () => {
+  it("0-34 aman, 35-69 waspada, 70 ke atas bahaya", () => {
+    assert.equal(statusDari(0), "aman");
+    assert.equal(statusDari(34), "aman");
+    assert.equal(statusDari(35), "waspada");
+    assert.equal(statusDari(69), "waspada");
+    assert.equal(statusDari(70), "bahaya");
+    assert.equal(statusDari(100), "bahaya");
   });
 
-  it("menjepit t di luar 0–1 alih-alih menghasilkan kanal negatif", () => {
-    assert.equal(campurHex("#000000", "#ffffff", -5), "rgb(0 0 0)");
-    assert.equal(campurHex("#000000", "#ffffff", 5), "rgb(255 255 255)");
+  it("ketiga faktor penuh menghasilkan 100 bahaya", () => {
+    const h = hitungBri({ suhu: 35, rh: 85, uv: 3 });
+    assert.equal(h.nilai, 100);
+    assert.equal(h.status, "bahaya");
+  });
+});
+
+describe("faktor dominan", () => {
+  it("null saat semua skor nol", () => {
+    assert.equal(hitungBri({ suhu: 25, rh: 50, uv: 0 }).dominan, null);
   });
 
-  it("mencampur tiap kanal secara terpisah", () => {
-    assert.equal(campurHex("#000000", "#ffffff", 0.5), "rgb(128 128 128)");
-    assert.equal(campurHex("#ff0000", "#0000ff", 0.5), "rgb(128 0 128)");
+  it("menunjuk skor terbesar", () => {
+    assert.equal(hitungBri({ suhu: 29.9, rh: 74.8, uv: 0 }).dominan, "rh");
+    assert.equal(hitungBri({ suhu: 30.4, rh: 58.5, uv: 0.46 }).dominan, "suhu");
+    assert.equal(hitungBri({ suhu: 25, rh: 50, uv: 2.5 }).dominan, "uv");
   });
 });

@@ -1,94 +1,55 @@
-import Image from "next/image";
-import { HERO } from "@/lib/content";
-import { KONTAK, NAV } from "@/lib/site";
-import { bacaAset } from "@/lib/aset";
+import Link from "next/link";
+import { CTA, EMAIL, NAV, WHATSAPP_TAMPIL } from "@/lib/site";
+import { Logo } from "./Logo";
+
+const TAUTAN =
+  "flex min-h-11 items-center text-tinta-redup transition-colors duration-150 hover:text-tinta";
 
 export function Footer() {
-  const aset = bacaAset();
-
   return (
-    <footer className="border-t border-garis-gelap bg-malam">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-[1.2fr_1fr_1fr]">
+    <footer className="border-t border-garis bg-kain-2">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            {/* Di footer logo boleh lebih besar: tidak ada tetangga yang
-                bersaing, dan di sinilah bentang sayap Jatayu akhirnya terbaca. */}
-            {aset.logo && (
-              <Image
-                src={aset.logo}
-                alt=""
-                width={360}
-                height={205}
-                /* Lihat catatan sizes di Navbar: tanpa ini varian 1920px yang
-                   diunduh untuk gambar setinggi 48px. */
-                sizes="84px"
-                className="mb-4 h-12 w-auto"
-              />
-            )}
-            <p className="font-display text-lg font-semibold text-mori">
-              Jatayu<span className="text-prada">Guard</span>
-            </p>
-            <p className="mt-2 max-w-xs text-sm text-mori-redup">
-              {HERO.tagline}
+            <Logo besar />
+            <p className="mt-4 max-w-xs text-sm text-tinta-redup">
+              Pemantau suhu, kelembapan, dan ultraviolet untuk lemari batik. Dirakit di Yogyakarta.
             </p>
           </div>
 
-          {/* Jalur kontak. Sebelumnya footer hanya berisi logo dan copyright:
-              pengunjung institusional yang belum siap mengisi formulir tidak
-              punya satu pun cara menghubungi, dan ketiadaan alamat terbaca
-              sebagai vendor yang belum jelas. */}
           <div>
-            <h2 className="text-sm font-medium text-mori">
-              Kontak
-            </h2>
-            <ul className="mt-3 text-sm">
-              <li>
-                <a
-                  href={KONTAK.whatsapp.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-11 items-center text-mori-redup transition-colors duration-200 hover:text-mori"
-                >
-                  WhatsApp {KONTAK.whatsapp.label}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${KONTAK.email}`}
-                  className="flex min-h-11 items-center break-all text-mori-redup transition-colors duration-200 hover:text-mori"
-                >
-                  {KONTAK.email}
-                </a>
-              </li>
-              <li className="flex min-h-11 items-center text-mori-redup">
-                {KONTAK.lokasi}
-              </li>
-            </ul>
-          </div>
-
-          {/* Di ponsel menu utama tersembunyi di balik tombol; daftar ini jadi
-              jalan pulang bagi yang sudah terlanjur sampai bawah. */}
-          <div>
-            <h2 className="text-sm font-medium text-mori">
-              Halaman
-            </h2>
-            <ul className="mt-3 text-sm">
-              {NAV.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className="flex min-h-11 items-center text-mori-redup transition-colors duration-200 hover:text-mori"
-                  >
+            <h2 className="text-sm font-semibold">Halaman</h2>
+            <ul className="mt-2 text-sm">
+              {[...NAV, { href: CTA.preorder.href, label: "Pre-order" }].map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={TAUTAN}>
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
+
+          <div>
+            <h2 className="text-sm font-semibold">Kontak</h2>
+            <ul className="mt-2 text-sm">
+              <li>
+                <a href={CTA.whatsapp.href} target="_blank" rel="noopener noreferrer" className={TAUTAN}>
+                  WhatsApp {WHATSAPP_TAMPIL}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${EMAIL}`} className={`${TAUTAN} break-all`}>
+                  {EMAIL}
+                </a>
+              </li>
+              <li className="flex min-h-11 items-center text-tinta-redup">Yogyakarta, Indonesia</li>
+            </ul>
+          </div>
         </div>
 
-        <p className="mt-12 border-t border-garis-gelap pt-6 text-xs text-mori-redup">
-          Produk lokal Yogyakarta · © {new Date().getFullYear()} JatayuGuard
+        <p className="mt-12 border-t border-garis pt-6 text-xs text-tinta-redup">
+          © 2026 JatayuGuard. Program tercatat dengan Surat Pencatatan Ciptaan No. 001325340.
         </p>
       </div>
     </footer>

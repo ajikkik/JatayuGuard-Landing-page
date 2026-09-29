@@ -1,25 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { META } from "@/lib/konten";
 import { ALAMAT_SITUS } from "@/lib/site";
 import "./globals.css";
 
-/* Display — hanya headline. Variable font, opsz dinaikkan di globals.css
-   untuk kesan "terukir canting". */
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+/* Plus Jakarta Sans: huruf rancangan Tokotype, buatan Indonesia. Satu keluarga
+   untuk judul dan isi. */
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-/* Satu keluarga dengan body → sistem tipografi kohesif. Untuk angka & data. */
+/* Mono HANYA untuk angka bacaan sensor & nomor sertifikat (DESIGN §3). */
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
@@ -27,90 +23,44 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-/* og:image WAJIB berupa URL absolut — Facebook, WhatsApp, dan LinkedIn tidak
-   mengikuti path relatif. Tanpa metadataBase, Next.js jatuh ke localhost dan
-   pratinjau share akan kosong di produksi.
-   SEBELUM DEPLOY: isi NEXT_PUBLIC_SITE_URL dengan domain asli.
-   Nilainya dihitung di src/lib/site.ts supaya robots.ts dan sitemap.ts
-   memakai alamat yang persis sama. */
-
+/* og:image wajib URL absolut; metadataBase diambil dari NEXT_PUBLIC_SITE_URL
+   lewat ALAMAT_SITUS supaya robots & sitemap memakai alamat yang sama. */
 export const metadata: Metadata = {
   metadataBase: new URL(ALAMAT_SITUS),
-  title: "JatayuGuard Pemantau Kondisi Penyimpanan Batik",
-  description:
-    "Perangkat IoT pemantau suhu, kelembaban, dan cahaya yang dirancang khusus untuk karakteristik kerusakan batik. Batik Risk Index menerjemahkan kondisi ruang penyimpanan jadi status risiko yang langsung terbaca.",
-  keywords: [
-    "pemantau batik",
-    "konservasi tekstil",
-    "IoT batik",
-    "Batik Risk Index",
-    "museum batik",
-    "kelembaban penyimpanan batik",
-  ],
+  title: META.beranda.title,
+  description: META.beranda.description,
   openGraph: {
-    title: "JatayuGuard Garda Terdepan Pelindung Budaya",
-    description:
-      "Pantau suhu, kelembaban, dan cahaya ruang penyimpanan batik Anda. Notifikasi otomatis sebelum kerusakan terjadi.",
     locale: "id_ID",
     type: "website",
     siteName: "JatayuGuard",
   },
-  /* Gambar & alt-nya disuntikkan otomatis dari opengraph-image.png /
-     twitter-image.png di folder ini. Yang tidak otomatis hanya tipe kartu. */
-  twitter: {
-    card: "summary_large_image",
-    title: "JatayuGuard Garda Terdepan Pelindung Budaya",
-    description:
-      "Pantau suhu, kelembaban, dan cahaya ruang penyimpanan batik Anda. Notifikasi otomatis sebelum kerusakan terjadi.",
-  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  /* Zoom TIDAK dinonaktifkan — maximumScale & userScalable sengaja default. */
-  themeColor: "#1C1410",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f3ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1218" },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="id"
-      className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
-      /* Class di <html> sengaja diubah sebelum React hidrasi:
-         - "gerak" dipasang skrip inline di bawah (sebelum paint pertama)
-         - "lenis" dipasang Lenis saat mesin scroll dinyalakan
-         Tanpa ini React melaporkan hydration mismatch pada atribut className.
-         Cakupannya hanya atribut elemen <html> ini, tidak menyembunyikan
-         ketidakcocokan pada konten di dalamnya. */
-      suppressHydrationWarning
-    >
-      <body className="flex min-h-full flex-col">
-        {/* Dijalankan sebelum paint pertama.
-
-            "gerak" — animasi scroll boleh menyembunyikan state awalnya.
-            "tirai" — tirai gunungan menutup layar saat halaman dimuat.
-
-            Keduanya hanya dipasang kalau JS hidup DAN reduced motion tidak
-            diminta, jadi konten tidak pernah hilang tanpa JS.
-
-            Timer 5 detik melepas "tirai" secara paksa. Ini jaring pengaman
-            terakhir: kalau bundle React atau anime.js gagal dimuat, timeline
-            tidak pernah jalan dan tirai akan menutupi halaman selamanya.
-            Skrip ini polos dan tidak bergantung pada keduanya, jadi tetap
-            berjalan meski semuanya gagal. Kalau timeline normal, tirai sudah
-            punya opacity inline dari anime.js dan pelepasan class ini tidak
-            berpengaruh apa-apa. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("gerak","tirai");setTimeout(function(){d.classList.remove("tirai")},5000)}}catch(e){}`,
-          }}
-        />
-        {children}
+    <html lang="id" className={`${jakarta.variable} ${plexMono.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#konten"
+          className="sr-only z-50 rounded-tombol bg-nila px-4 py-2.5 font-semibold text-di-atas-nila focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+        >
+          Lompat ke konten utama
+        </a>
+        <Navbar />
+        <main id="konten" className="flex-1">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

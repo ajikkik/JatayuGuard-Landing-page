@@ -1,84 +1,71 @@
 /**
- * Konfigurasi global situs JatayuGuard.
+ * Konfigurasi global: kontak, harga, tautan, navigasi, CTA.
+ * Harga & isi penawaran mengikuti artikel FIKSI 2026 (docs/rombak/KONTEN.md §1, H01-H04).
  *
  * Format WHATSAPP_NUMBER: kode negara tanpa "+", tanpa spasi, tanpa tanda
- * hubung. wa.me menolak format lain secara diam-diam (link terbuka tapi
- * kontaknya tidak ditemukan), jadi jangan disalin mentah dari kartu nama.
- * +62 851-2452-2987 → 6285124522987
+ * hubung. wa.me menolak format lain secara diam-diam.
  */
 export const WHATSAPP_NUMBER = "6285124522987";
-
-/** Ditampilkan apa adanya ke pembaca; WHATSAPP_NUMBER yang dipakai mesin. */
 export const WHATSAPP_TAMPIL = "+62 851-2452-2987";
+export const EMAIL = "jatayuguard.id@gmail.com";
 
 /**
- * Alamat kanonis situs, dipakai metadataBase, robots.txt, dan sitemap.
- *
- * Pakai `||`, BUKAN `??`. Variabel yang ada di .env tapi belum diisi bernilai
- * string kosong, bukan undefined — `??` akan meloloskannya dan new URL("")
- * melempar "Invalid URL" yang menjatuhkan seluruh halaman.
- *
- * Garis miring di ujung dibuang supaya penggabungan URL tidak pernah
- * menghasilkan "//" di tengah.
+ * Alamat kanonis situs (metadataBase, robots, sitemap, JSON-LD).
+ * `||` bukan `??`: variabel .env yang kosong bernilai "" dan new URL("") melempar.
  */
 export const ALAMAT_SITUS = (
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000"
 ).replace(/\/+$/, "");
 
-export const HARGA_B2C = 380_000;
-export const HARGA_B2B = 3_500_000;
-
-/** Ambang acuan pengujian tekstil (proposal §1): RH 65%, suhu 20°C. */
-export const AMBANG = {
-  rhIdeal: 65,
-  suhuIdeal: 20,
+export const HARGA = {
+  satuan: 350_000,
+  paket: 3_200_000,
+  paketIsi: 10,
+  dp: 150_000,
 } as const;
 
-function waLink(pesan: string) {
+/** "Rp350.000". Intl menjaga titik ribuan tanpa string manual. */
+export function rupiah(n: number) {
+  return `Rp${new Intl.NumberFormat("id-ID").format(n)}`;
+}
+
+/**
+ * URL Google Form pre-order, bentuk ".../viewform". Kosong = halaman /pre-order
+ * memakai jalur WhatsApp saja (docs/rombak/PRD.md R04).
+ */
+export const GFORM_PREORDER =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfxaR2O-jksHbqqInMpQ1HFuRWB5DCIpiKB_FXcTuRWKR41FQ/viewform";
+
+/** Dashboard pelanggan (Buku Panduan bab 2). Kosong = tautan di navbar disembunyikan. */
+export const URL_DASHBOARD = "https://jatayuguard.vercel.app";
+
+/** Buku panduan versi PDF di public/panduan/. */
+export const PANDUAN_PDF = "/panduan/buku-panduan-jatayuguard.pdf";
+
+export function waLink(pesan: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(pesan)}`;
 }
 
-/** Pesan pre-filled berbeda per segmen — B2C impulsif, institusional formal. */
+/** Satu label per niat, dipakai sama persis di seluruh situs (KONTEN.md §3). */
 export const CTA = {
-  beli: {
-    label: "Beli Sekarang",
-    href: waLink(
-      "Halo, saya tertarik membeli JatayuGuard (Rp380.000/unit). Boleh minta info pemesanannya?",
-    ),
+  preorder: { label: "Pre-order sekarang", href: "/pre-order" },
+  penawaran: { label: "Minta penawaran", href: "/institusi#penawaran" },
+  whatsapp: {
+    label: "Chat WhatsApp",
+    href: waLink("Halo JatayuGuard, saya ingin bertanya tentang alat pemantau lemari batik."),
   },
-  institusi: {
-    label: "Request Demo",
-    /* Khusus navbar ponsel. Di 360px, logo + "Request Demo" + tombol menu
-       menuntut 364px sementara yang tersedia 320px; flexbox lalu meremas
-       tombol dan padding kirinya tergerus sehingga teks tampak melenceng.
-       Label pendek memulihkan ~62px, cukup untuk semua ukuran ponsel.
-       Nama aksesibilitasnya tetap "Request Demo" lewat aria-label. */
-    labelPendek: "Demo",
-    href: waLink(
-      "Halo, saya ingin diskusi kerja sama institusional / request demo JatayuGuard untuk museum atau penyelenggara pameran.",
-    ),
-  },
+  panduan: { label: "Baca panduan", href: "/panduan" },
 } as const;
 
-/**
- * Jalur kontak yang ditampilkan di footer.
- *
- * Pengadaan museum & lembaga pemerintah menilai kelayakan vendor sebelum
- * menghubungi: tanpa alamat dan penanggung jawab yang terbaca, formulir
- * secanggih apa pun tidak akan diisi. Ini bukan hiasan footer.
- */
-export const KONTAK = {
-  email: "jatayuguard.id@gmail.com",
-  lokasi: "Yogyakarta, Indonesia",
-  whatsapp: {
-    label: WHATSAPP_TAMPIL,
-    href: waLink("Halo JatayuGuard, saya ingin bertanya."),
-  },
-} as const;
+export const WA_PREORDER = waLink(
+  `Halo JatayuGuard, saya ingin ikut pre-order (uang muka ${rupiah(HARGA.dp)} per unit). Jumlah unit: `,
+);
+
+/** Langkah ketiga pre-order: bukti transfer dikirim lewat WhatsApp. */
+export const WA_BUKTI = waLink("Halo JatayuGuard, saya mengirim bukti transfer uang muka pre-order atas nama: ");
 
 export const NAV = [
-  { id: "nyanting", label: "Masalah" },
-  { id: "nyelup", label: "Solusi" },
-  { id: "ngeringkan", label: "Validasi" },
-  { id: "dadi", label: "Pesan" },
+  { href: "/produk", label: "Produk" },
+  { href: "/institusi", label: "Institusi" },
+  { href: "/panduan", label: "Panduan" },
 ] as const;

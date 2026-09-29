@@ -2,23 +2,22 @@ import type { MetadataRoute } from "next";
 import { ALAMAT_SITUS } from "@/lib/site";
 
 /**
- * sitemap.xml (konvensi file App Router).
- *
- * Isinya satu URL, karena situsnya memang satu halaman. Section Nglorod
- * sampai Dadi adalah anchor (#nyanting, #dadi, …), bukan halaman terpisah,
- * jadi tidak boleh didaftarkan sebagai entri sendiri — mendaftarkan anchor
- * membuat crawler melaporkan konten duplikat.
- *
- * lastModified diisi waktu build. Ini klaim yang jujur: halaman statis, jadi
- * satu-satunya saat isinya bisa berubah adalah saat ia dibangun ulang.
+ * sitemap.xml. lastModified = waktu build: halaman statis hanya berubah saat
+ * dibangun ulang.
  */
+const RUTE = [
+  { path: "", priority: 1 },
+  { path: "/produk", priority: 0.8 },
+  { path: "/institusi", priority: 0.8 },
+  { path: "/pre-order", priority: 0.9 },
+  { path: "/panduan", priority: 0.6 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: ALAMAT_SITUS,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return RUTE.map((r) => ({
+    url: `${ALAMAT_SITUS}${r.path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: r.priority,
+  }));
 }
